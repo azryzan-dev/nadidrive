@@ -124,7 +124,6 @@
       background: transparent;
     }
 
-    /* Hide number spinner */
     input[type=number]::-webkit-inner-spin-button, 
     input[type=number]::-webkit-outer-spin-button { 
       -webkit-appearance: none; 
@@ -153,43 +152,21 @@
     }
 
     @keyframes nadidriveHeartbeatSweep {
-      0% {
-        stroke-dashoffset: 44;
-        opacity: 0.35;
-      }
-      18% {
-        opacity: 1;
-      }
-      66% {
-        stroke-dashoffset: -100;
-        opacity: 1;
-      }
-      85%, 100% {
-        stroke-dashoffset: -100;
-        opacity: 0;
-      }
+      0% { stroke-dashoffset: 44; opacity: 0.35; }
+      18% { opacity: 1; }
+      66% { stroke-dashoffset: -100; opacity: 1; }
+      85%, 100% { stroke-dashoffset: -100; opacity: 0; }
     }
 
     @keyframes nadidriveLogoBeat {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.25);
-      }
-      32% {
-        transform: scale(1.045);
-        box-shadow: 0 4px 14px -2px rgba(0, 161, 155, 0.38);
-      }
-      46% {
-        transform: scale(0.99);
-      }
-      58% {
-        transform: scale(1.025);
-      }
+      0%, 100% { transform: scale(1); box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.25); }
+      32% { transform: scale(1.045); box-shadow: 0 4px 14px -2px rgba(0, 161, 155, 0.38); }
+      46% { transform: scale(0.99); }
+      58% { transform: scale(1.025); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .nadidrive-logo-shell,
-      .nadidrive-pulse-trace {
+      .nadidrive-logo-shell, .nadidrive-pulse-trace {
         animation: none;
         stroke-dasharray: none;
         stroke-dashoffset: 0;
@@ -212,15 +189,13 @@
   ======================================================== -->
   <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/80 glass-nav">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Logo & Title (Concept 1: Rounded Circle Animated Pulse Monogram N) -->
+      <!-- Brand Logo & Title -->
       <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group shrink-0 relative z-10" onclick="navigateTab('dashboard')">
         <div class="nadidrive-logo-shell w-10 h-10 rounded-full shadow-sm shadow-slate-900/20 transition overflow-hidden shrink-0">
           <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NadiDrive Animated Pulse Logo">
             <circle cx="24" cy="24" r="24" fill="url(#nadidriveCarbonGrad1)"/>
             <circle cx="24" cy="24" r="23.1" stroke="white" stroke-opacity="0.22" stroke-width="1.5"/>
-            <!-- Persistent Base Monogram N -->
             <path d="M14 32V16L19.8 25.8L23 19.8L26.2 28.5L29.5 22L34 32V16" stroke="rgba(255, 255, 255, 0.30)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Animated Traveling ECG Heartbeat Pulse -->
             <path class="nadidrive-pulse-trace" pathLength="100" d="M14 32V16L19.8 25.8L23 19.8L26.2 28.5L29.5 22L34 32V16" stroke="url(#nadidrivePulseTraceGrad)" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round"/>
             <defs>
               <linearGradient id="nadidriveCarbonGrad1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
@@ -247,7 +222,6 @@
       <div class="hidden md:flex items-center space-x-2">
         <div class="relative">
           <select id="vehicleSelector" onchange="onSelectVehicleChange(this.value)" class="appearance-none bg-white/85 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-2xl pl-9 pr-8 py-2 shadow-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none cursor-pointer transition">
-            <!-- Dynamically populated -->
           </select>
           <i class="fa-solid fa-car absolute left-3.5 top-3 text-xs text-brand-600 dark:text-brand-400 pointer-events-none"></i>
           <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-xs text-slate-400 pointer-events-none"></i>
@@ -257,9 +231,8 @@
         </button>
       </div>
 
-      <!-- Action Icons (SOS Blackbox, Language Switcher, Theme, Settings, User/Status) -->
+      <!-- Action Icons -->
       <div class="flex items-center space-x-1.5 sm:space-x-2">
-        <!-- 1-Click Roadside SOS Blackbox Trigger -->
         <button onclick="openSosModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-2xl text-xs font-black bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-sm shadow-rose-600/25 transition animate-pulse hover:animate-none" data-i18n-title="sosBtnTitle" title="Kotak Hitam Kecemasan Tepi Jalan (SOS)">
           <i class="fa-solid fa-truck-medical text-xs"></i>
           <span>SOS</span>
@@ -275,17 +248,14 @@
           </button>
         </div>
 
-        <!-- Deployment & Docs Guide Button -->
         <button onclick="openModal('githubModal')" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-semibold bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 shadow-sm transition" title="GitHub Pages & Firebase Rules">
           <i class="fa-brands fa-github text-sm text-brand-600"></i> <span>GitHub & Rules</span>
         </button>
 
-        <!-- Theme Toggle -->
         <button id="themeToggleBtn" onclick="toggleDarkMode()" class="w-9 h-9 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 shadow-sm flex items-center justify-center transition" data-i18n-title="toggleThemeTitle" title="Tukar Tema">
           <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
         </button>
 
-        <!-- App Settings / Backup -->
         <button onclick="openModal('settingsModal')" class="w-9 h-9 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 shadow-sm flex items-center justify-center transition" data-i18n-title="settingsBtnTitle" title="Tetapan & Sandaran">
           <i class="fa-solid fa-gear text-sm"></i>
         </button>
@@ -296,6 +266,7 @@
             <i class="fa-solid fa-user"></i>
           </div>
           <span id="userDisplayName" class="text-xs font-semibold max-w-[90px] truncate hidden sm:inline text-slate-700 dark:text-slate-200">Akaun</span>
+          <span id="cloudBadgeDot" class="w-2 h-2 rounded-full bg-slate-300" title="Status Segerak Awan"></span>
         </div>
       </div>
     </div>
@@ -305,7 +276,6 @@
       <div class="flex items-center space-x-2 w-full">
         <i class="fa-solid fa-car text-xs text-brand-600 dark:text-brand-400"></i>
         <select id="vehicleSelectorMobile" onchange="onSelectVehicleChange(this.value)" class="w-full bg-transparent text-xs font-semibold text-slate-800 dark:text-slate-200 outline-none">
-          <!-- Dynamically populated -->
         </select>
         <button onclick="resetVehicleModal(); openModal('vehicleModal')" data-i18n="addVehicleShort" class="text-brand-600 dark:text-brand-400 text-xs px-2.5 py-1 rounded-xl bg-white/95 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 font-bold whitespace-nowrap shadow-sm">
           + Kenderaan
@@ -347,22 +317,25 @@
   </nav>
 
   <!-- ========================================================
-       MAIN APP CONTAINER (Dynamic Tab Viewports)
+       MAIN APP CONTAINER
   ======================================================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 pb-28 md:pb-12">
     
-    <!-- Cloud / Local Mode Subtle Frosted Glass Alert Banner -->
+    <!-- Cloud / Local Mode Frosted Glass Status Banner -->
     <div id="connectionBanner" class="mb-6 rounded-2xl p-4 glass-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
       <div class="flex items-center space-x-3">
-        <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 border border-brand-100 dark:border-brand-800/50">
-          <i class="fa-solid fa-shield-halved text-sm"></i>
+        <div id="syncStatusIconBox" class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 border border-brand-100 dark:border-brand-800/50">
+          <i id="syncStatusIcon" class="fa-solid fa-shield-halved text-sm"></i>
         </div>
         <div>
           <h4 class="text-xs font-bold text-slate-900 dark:text-white" id="syncStatusTitle">Mod Penyimpanan Peranti & Awan</h4>
           <p class="text-xs text-slate-500 dark:text-slate-400" id="syncStatusSubtitle">Data kenderaan anda disimpan dalam sesi peranti dan diselaraskan ke Cloud Firestore mengikut konfigurasi pengguna.</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0 flex-wrap">
+        <button id="manualSyncNowBtn" onclick="forceSyncNow()" class="hidden px-3 py-1.5 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-rotate"></i> <span>Segerak Sekarang</span>
+        </button>
         <button onclick="openModal('firebaseModal')" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 transition flex items-center gap-1.5 shadow-sm">
           <i class="fa-solid fa-sliders text-brand-600"></i> <span data-i18n="firebaseConfigBtn">Konfigurasi Firebase</span>
         </button>
@@ -376,10 +349,7 @@
          TAB 1: DASHBOARD
     ---------------------------------------------------- -->
     <section id="tab-dashboard" class="tab-content space-y-6">
-      
-      <!-- Top Overview Stat Cards (Minimalist Frosted White Glass) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-        <!-- Odometer Card -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden transition hover:-translate-y-0.5 duration-200">
           <div class="flex items-center justify-between mb-2.5">
             <span data-i18n="cardCurrentOdo" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Odometer Terkini</span>
@@ -394,7 +364,6 @@
           <p id="dashOdometerSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">Sila pilih kenderaan</p>
         </div>
 
-        <!-- Next Service Card -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden transition hover:-translate-y-0.5 duration-200">
           <div class="flex items-center justify-between mb-2.5">
             <span data-i18n="cardNextService" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Servis Seterusnya</span>
@@ -406,7 +375,6 @@
           <p id="dashNextServiceSub" class="text-[11px] text-amber-600 dark:text-amber-400 mt-1 font-semibold truncate">-</p>
         </div>
 
-        <!-- Monthly Expenses -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden transition hover:-translate-y-0.5 duration-200">
           <div class="flex items-center justify-between mb-2.5">
             <span data-i18n="cardMonthCost" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Kos Servis Bulan Ini</span>
@@ -421,7 +389,6 @@
           <p id="dashYearCostSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">Tahun Ini: RM 0.00</p>
         </div>
 
-        <!-- Reminders / Roadtax Alert -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden transition hover:-translate-y-0.5 duration-200">
           <div class="flex items-center justify-between mb-2.5">
             <span data-i18n="cardActiveReminders" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Peringatan Aktif</span>
@@ -434,7 +401,7 @@
         </div>
       </div>
 
-      <!-- Quick Action Buttons Row (Minimalist Frosted White & Petronas Green Primary) -->
+      <!-- Quick Action Buttons Row -->
       <div class="flex items-center gap-2.5 overflow-x-auto pb-1 custom-scrollbar">
         <button onclick="resetServiceModal(); openModal('serviceModal')" class="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm whitespace-nowrap shadow-sm shadow-brand-600/20 transition">
           <i class="fa-solid fa-plus-circle"></i> <span data-i18n="qaLogService">Rekod Servis</span>
@@ -464,8 +431,6 @@
 
       <!-- Active Vehicle Card Summary & Alerts -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        <!-- Active Vehicle Identity Card -->
         <div class="glass-card rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
           <div class="absolute -right-8 -bottom-8 text-slate-200/50 dark:text-slate-800/40 text-9xl pointer-events-none">
             <i class="fa-solid fa-car-side"></i>
@@ -477,7 +442,6 @@
                 <span id="activeVehicleTypeBadge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300 border border-brand-100 dark:border-brand-800/50">
                   Kereta Penumpang
                 </span>
-                <!-- Last Car Wash Tracker Badge -->
                 <button type="button" onclick="openWashSubTab()" id="activeVehicleWashBadge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-50/90 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200/70 dark:border-cyan-800/50 hover:bg-cyan-100 transition inline-flex items-center gap-1" title="Lihat Rekod Cuci & Detailing">
                   <i class="fa-solid fa-soap text-[9px]"></i>
                   <span id="activeVehicleWashText">Tiada rekod cucian</span>
@@ -488,12 +452,10 @@
               </button>
             </div>
 
-            <!-- Vehicle Photo Display on Dashboard -->
             <div id="activeVehiclePhotoWrapper" class="hidden mb-4 rounded-2xl overflow-hidden border border-white dark:border-slate-700 h-44 bg-slate-100/70 dark:bg-slate-800 shadow-sm">
               <img id="activeVehiclePhoto" src="" alt="Foto Kenderaan" class="w-full h-full object-cover">
             </div>
 
-            <!-- Number Plate Malaysian Style -->
             <div class="inline-block bg-slate-900 border-2 border-slate-700/90 px-4 py-1.5 rounded-xl mb-3.5 shadow-sm">
               <span id="activeVehiclePlate" class="font-mono text-xl sm:text-2xl font-black tracking-widest text-white">
                 TIADA KENDERAAN
@@ -508,7 +470,6 @@
             </p>
           </div>
 
-          <!-- Mini Stats inside card -->
           <div class="grid grid-cols-3 gap-2 pt-5 mt-5 border-t border-slate-200/70 dark:border-slate-800 text-center">
             <div class="glass-subcard rounded-2xl p-2">
               <p data-i18n="labelRoadtaxShort" class="text-[10px] uppercase font-bold text-slate-400">Roadtax</p>
@@ -525,7 +486,6 @@
           </div>
         </div>
 
-        <!-- Critical Reminders & Deadlines Box -->
         <div class="glass-card rounded-3xl p-6 lg:col-span-2">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -537,16 +497,12 @@
           </div>
 
           <div id="dashboardRemindersList" class="space-y-3">
-            <!-- Dynamically populated -->
           </div>
         </div>
-
       </div>
 
       <!-- Recent Service & Fuel History Split Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        <!-- Recent Services Widget -->
         <div class="glass-card rounded-3xl p-6">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -557,11 +513,9 @@
             </button>
           </div>
           <div id="dashboardRecentServices" class="space-y-3">
-            <!-- Dynamically populated -->
           </div>
         </div>
 
-        <!-- Fuel Efficiency & Mini Chart -->
         <div class="glass-card rounded-3xl p-6">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -573,9 +527,7 @@
             <canvas id="dashFuelChart"></canvas>
           </div>
         </div>
-
       </div>
-
     </section>
 
     <!-- ----------------------------------------------------
@@ -592,14 +544,12 @@
         </button>
       </div>
 
-      <!-- Garage Vehicles Grid -->
       <div id="garageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Dynamically populated -->
       </div>
     </section>
 
     <!-- ----------------------------------------------------
-         TAB 3: BUKU SERVIS DIGITAL (MECHANICAL + CAR WASH SUB-TABS)
+         TAB 3: BUKU SERVIS DIGITAL
     ---------------------------------------------------- -->
     <section id="tab-services" class="tab-content hidden space-y-6">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -622,7 +572,7 @@
         </div>
       </div>
 
-      <!-- Segmented Sub-Tab Switcher: Servis Mekanikal vs Cuci & Detailing -->
+      <!-- Segmented Sub-Tab Switcher -->
       <div class="inline-flex items-center p-1.5 rounded-2xl glass-card gap-1.5">
         <button type="button" id="subTabMechanicalBtn" onclick="switchServiceSubTab('mechanical')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-2 bg-brand-600 text-white shadow-sm">
           <i class="fa-solid fa-wrench"></i>
@@ -638,7 +588,6 @@
 
       <!-- SUB-VIEW A: MECHANICAL SERVICE RECORDS -->
       <div id="mechanicalServiceView" class="space-y-4">
-        <!-- Filter & Search Bar -->
         <div class="glass-card p-3.5 rounded-2xl flex flex-col sm:flex-row items-center gap-3">
           <div class="relative w-full sm:flex-1">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-xs text-slate-400"></i>
@@ -661,15 +610,12 @@
           </div>
         </div>
 
-        <!-- Service Records Timeline / List -->
         <div id="serviceRecordsList" class="space-y-4">
-          <!-- Dynamically populated -->
         </div>
       </div>
 
       <!-- SUB-VIEW B: CAR WASH & DETAILING RECORDS -->
       <div id="washServiceView" class="hidden space-y-5">
-        <!-- Wash Summary Stat Cards -->
         <div class="grid grid-cols-3 gap-3.5">
           <div class="glass-card p-4 rounded-3xl">
             <span data-i18n="washLastDateLabel" class="text-[11px] font-semibold text-slate-500">Cucian Terakhir</span>
@@ -688,7 +634,6 @@
           </div>
         </div>
 
-        <!-- Wash Filter Bar -->
         <div class="glass-card p-3.5 rounded-2xl flex flex-col sm:flex-row items-center gap-3">
           <div class="relative w-full sm:flex-1">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-xs text-slate-400"></i>
@@ -708,15 +653,13 @@
           </div>
         </div>
 
-        <!-- Wash Records List -->
         <div id="washRecordsList" class="space-y-3.5">
-          <!-- Dynamically populated -->
         </div>
       </div>
     </section>
 
     <!-- ----------------------------------------------------
-         TAB 4: LOG BAHAN API (FUEL TRACKING)
+         TAB 4: LOG BAHAN API
     ---------------------------------------------------- -->
     <section id="tab-fuel" class="tab-content hidden space-y-6">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -729,7 +672,6 @@
         </button>
       </div>
 
-      <!-- Fuel Stats Metric Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="glass-card p-4 sm:p-5 rounded-3xl">
           <span data-i18n="fuelAvgUsageLabel" class="text-xs font-semibold text-slate-500">Purata Penggunaan</span>
@@ -767,17 +709,15 @@
         </div>
       </div>
 
-      <!-- Fuel Records Table / Cards -->
       <div class="glass-card rounded-3xl p-6">
         <h3 data-i18n="fuelHistoryTitle" class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Sejarah Resit & Pengisian Bahan Api</h3>
         <div id="fuelRecordsList" class="space-y-3">
-          <!-- Dynamically populated -->
         </div>
       </div>
     </section>
 
     <!-- ----------------------------------------------------
-         TAB 5: PERINGATAN & ROADTAX (REMINDERS)
+         TAB 5: PERINGATAN & ROADTAX
     ---------------------------------------------------- -->
     <section id="tab-reminders" class="tab-content hidden space-y-6">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -790,17 +730,14 @@
         </button>
       </div>
 
-      <!-- Reminder Categories Pills -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="remindersFullList">
-        <!-- Dynamically populated -->
       </div>
     </section>
 
     <!-- ----------------------------------------------------
-         TAB 5B: ANALISIS PINTAR (FASA 1 & FASA 3 INNOVATION HUB)
+         TAB 5B: ANALISIS PINTAR
     ---------------------------------------------------- -->
     <section id="tab-smart" class="tab-content hidden space-y-8">
-      <!-- Section Header -->
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/50 text-[11px] font-bold mb-2">
@@ -819,7 +756,7 @@
         </div>
       </div>
 
-      <!-- MODULE 1 (FASA 1): TROPICAL CLIMATE COMPONENT HEALTH PREDICTOR -->
+      <!-- MODULE 1: TROPICAL CLIMATE COMPONENT HEALTH PREDICTOR -->
       <div class="glass-card rounded-3xl p-6 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200/70 dark:border-slate-800">
           <div>
@@ -832,7 +769,6 @@
             </p>
           </div>
 
-          <!-- Driving Profile Selector Pills -->
           <div class="flex items-center bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700 self-start lg:self-auto">
             <button type="button" id="profileBtnCity" onclick="setDrivingProfile('city')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-brand-600 text-white shadow-sm">
               <i class="fa-solid fa-traffic-light text-[11px]"></i> <span data-i18n="profCity">Bandar Sesak</span>
@@ -846,7 +782,6 @@
           </div>
         </div>
 
-        <!-- Component Metadata Quick Inputs (Battery Install Date & Tyre DOT Code) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl glass-subcard">
           <div>
             <label data-i18n="lblBatteryInstallDate" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Tarikh Pasang Bateri 12V Semasa</label>
@@ -862,16 +797,12 @@
           </div>
         </div>
 
-        <!-- Component Health Progress Grid -->
         <div id="componentHealthGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Dynamically populated -->
         </div>
       </div>
 
-      <!-- MODULE 2 & 3 (FASA 3): QUOTE AUDITOR + NCD SINKING FUND PLANNER -->
+      <!-- MODULE 2 & 3: QUOTE AUDITOR + NCD SINKING FUND PLANNER -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- MODULE 2: ANTI-OVERCHARGE WORKSHOP QUOTE AUDITOR (7 cols) -->
         <div class="glass-card rounded-3xl p-6 lg:col-span-7 space-y-4 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-slate-800">
@@ -889,7 +820,6 @@
               </button>
             </div>
 
-            <!-- Vehicle Segment Selector -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <label data-i18n="lblVehicleSegment" class="text-xs font-bold text-slate-700 dark:text-slate-300">Segmen Kenderaan Rujukan Pasaran Malaysia:</label>
               <select id="auditVehicleSegment" onchange="runQuoteAudit()" class="bg-white/85 dark:bg-slate-800 text-xs rounded-xl px-3 py-2 border border-slate-200/90 dark:border-slate-700 font-bold text-slate-800 dark:text-slate-200 outline-none">
@@ -899,9 +829,7 @@
               </select>
             </div>
 
-            <!-- Quote Items List -->
             <div id="quoteAuditRowsContainer" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1">
-              <!-- Populated dynamically -->
             </div>
 
             <button type="button" onclick="addQuoteAuditRow()" class="w-full py-2 rounded-xl border border-dashed border-brand-400/80 text-brand-700 dark:text-brand-300 hover:bg-brand-50/70 dark:hover:bg-brand-950/30 text-xs font-bold transition">
@@ -909,13 +837,10 @@
             </button>
           </div>
 
-          <!-- Audit Verdict Result Box -->
           <div id="quoteAuditResultBox" class="p-4 rounded-2xl glass-subcard space-y-2.5 mt-4">
-            <!-- Dynamically populated by runQuoteAudit() -->
           </div>
         </div>
 
-        <!-- MODULE 3: AUTO SINKING-FUND & NCD ANNUAL PLANNER (5 cols) -->
         <div class="glass-card rounded-3xl p-6 lg:col-span-5 space-y-4 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="pb-3 border-b border-slate-200/70 dark:border-slate-800">
@@ -958,7 +883,6 @@
             </div>
           </div>
 
-          <!-- Monthly Sinking Fund Target Card -->
           <div class="p-5 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white space-y-3 shadow-md shadow-brand-600/20 mt-4">
             <div class="flex items-center justify-between">
               <span data-i18n="sfMonthlyTargetLabel" class="text-[11px] font-bold uppercase tracking-wider text-teal-100">Sasaran Simpanan Bulanan Disyorkan</span>
@@ -990,7 +914,6 @@
             <p id="sfRenewalCountdownText" class="text-[10px] text-teal-100/90 pt-1 italic"></p>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -1004,7 +927,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Monthly Spending Chart -->
         <div class="glass-card rounded-3xl p-6">
           <h3 data-i18n="monthlySpendingChartTitle" class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Perbelanjaan Mengikut Bulan (RM)</h3>
           <div class="h-64 relative">
@@ -1012,7 +934,6 @@
           </div>
         </div>
 
-        <!-- Category Doughnut Chart -->
         <div class="glass-card rounded-3xl p-6">
           <h3 data-i18n="categorySpendingChartTitle" class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Pecahan Kategori Perbelanjaan</h3>
           <div class="h-64 relative">
@@ -1021,7 +942,6 @@
         </div>
       </div>
 
-      <!-- Summary Breakdown Table -->
       <div class="glass-card rounded-3xl p-6">
         <h3 data-i18n="overallCostSummaryTitle" class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Ringkasan Kos Keseluruhan</h3>
         <div class="overflow-x-auto">
@@ -1034,7 +954,6 @@
               </tr>
             </thead>
             <tbody id="expenseBreakdownTableBody" class="divide-y divide-slate-200/60 dark:divide-slate-800 font-medium">
-              <!-- Dynamically populated -->
             </tbody>
           </table>
         </div>
@@ -1042,7 +961,7 @@
     </section>
 
     <!-- ----------------------------------------------------
-         TAB 7: DOKUMEN & LAPORAN PDF (DOCUMENTS & PDF)
+         TAB 7: DOKUMEN & LAPORAN PDF
     ---------------------------------------------------- -->
     <section id="tab-documents" class="tab-content hidden space-y-6">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -1060,7 +979,6 @@
         </div>
       </div>
 
-      <!-- Quick PDF Generator Card (Luminous White Frosted Glass + Petronas Accent) -->
       <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
         <div class="absolute right-0 top-0 w-64 h-64 bg-teal-100/45 dark:bg-brand-900/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="space-y-2 max-w-xl text-center md:text-left relative z-10">
@@ -1077,11 +995,9 @@
         </button>
       </div>
 
-      <!-- Attached Documents & Receipts Grid -->
       <div>
         <h3 data-i18n="filesListHeading" class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Fail & Salinan Dokumen Kenderaan</h3>
         <div id="documentsListGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <!-- Dynamically populated -->
         </div>
       </div>
     </section>
@@ -1121,10 +1037,10 @@
   </nav>
 
   <!-- ========================================================
-       MODALS SYSTEM (Frosted White Glass + Petronas Green UI)
+       MODALS SYSTEM
   ======================================================== -->
 
-  <!-- 1. VEHICLE MODAL (Add/Edit - Optimized for Smartphone & Tablet Touch + Scrolling) -->
+  <!-- 1. VEHICLE MODAL -->
   <div id="vehicleModal" class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-modal rounded-3xl max-w-lg w-full p-5 sm:p-6 my-3 sm:my-8 relative max-h-[92dvh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-slate-800">
@@ -1219,7 +1135,7 @@
           <textarea id="vehicleNotes" rows="2" placeholder="Catatan servis khas, saiz tayar (cth: 185/55 R15)..." class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200"></textarea>
         </div>
 
-        <!-- Vehicle Photo Upload Section (Mobile/Tablet Touch-Optimized) -->
+        <!-- Vehicle Photo Upload Section -->
         <div>
           <label data-i18n="lblVehiclePhoto" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Foto Kenderaan (Pilihan)</label>
           <div class="flex items-center gap-3.5 p-3 rounded-2xl glass-subcard">
@@ -1259,7 +1175,7 @@
     </div>
   </div>
 
-  <!-- 2. SERVICE MODAL (Add/Edit) -->
+  <!-- 2. SERVICE MODAL -->
   <div id="serviceModal" class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-modal rounded-3xl max-w-2xl w-full p-5 sm:p-8 my-3 sm:my-8 relative max-h-[92dvh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-slate-800">
@@ -1310,7 +1226,6 @@
           </div>
         </div>
 
-        <!-- Dynamic Service Items Table -->
         <div class="space-y-2 pt-2">
           <div class="flex items-center justify-between">
             <label data-i18n="lblPartsList" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Senarai Alat Ganti & Kerja</label>
@@ -1320,11 +1235,9 @@
           </div>
           
           <div id="serviceItemsContainer" class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar p-1">
-            <!-- Dynamically populated via addServiceItemRow() -->
           </div>
         </div>
 
-        <!-- Costs & Calculation Breakdown -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
           <div>
             <label data-i18n="lblLaborCost" class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">Kos Upah (RM)</label>
@@ -1344,7 +1257,6 @@
           </div>
         </div>
 
-        <!-- Next Service Recommendation -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-800">
           <div>
             <label data-i18n="lblNextServiceDate" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tarikh Servis Seterusnya (Disyorkan)</label>
@@ -1366,7 +1278,6 @@
           <textarea id="serviceNotes" rows="3" placeholder="Cth: Ketebalan brek pad 50%, bateri 12.6V, bunga tayar masih tebal..." class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200 leading-relaxed"></textarea>
         </div>
 
-        <!-- Multi-Photo Upload: Spare Parts, Old Components, Odometer & Receipts -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -1380,9 +1291,7 @@
               <input type="file" id="servicePhotosInput" accept="image/*" multiple onchange="handleServicePhotosUpload(event)" class="text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-600 file:text-white hover:file:bg-brand-700 w-full cursor-pointer">
             </div>
 
-            <!-- Dynamic Thumbnails & Captions Grid -->
             <div id="servicePhotosGalleryPreview" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              <!-- Populated dynamically via renderServiceModalPhotos() -->
             </div>
           </div>
         </div>
@@ -1399,7 +1308,7 @@
     </div>
   </div>
 
-  <!-- 2B. CAR WASH & DETAILING MODAL (Add/Edit) -->
+  <!-- 2B. CAR WASH & DETAILING MODAL -->
   <div id="washModal" class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-modal rounded-3xl max-w-md w-full p-5 sm:p-6 my-3 sm:my-8 relative max-h-[92dvh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-slate-800">
@@ -1457,7 +1366,6 @@
           <textarea id="washNotes" rows="2" placeholder="Cth: Tambah water wax, cuci bahagian bawah selepas hujan lebat..." class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200"></textarea>
         </div>
 
-        <!-- Optional Wash Photo Upload -->
         <div>
           <label data-i18n="lblWashPhoto" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Foto Hasil Cucian / Resit (Pilihan)</label>
           <div class="flex items-center gap-3 p-3 rounded-2xl glass-subcard">
@@ -1679,7 +1587,7 @@
           Aplikasi ini sedia berjalan serta-merta menggunakan storan sesi selamat. Untuk menyelaraskan data merentasi telefon Android, komputer riba, dan peranti lain melalui Cloud Firestore, tampalkan JSON konfigurasi Web Firebase anda di bawah.
         </p>
 
-        <textarea id="firebaseConfigInput" rows="6" placeholder='{
+        <textarea id="firebaseConfigInput" rows="7" placeholder='{
   "apiKey": "AIzaSy...",
   "authDomain": "nadidrive-my.firebaseapp.com",
   "projectId": "nadidrive-my",
@@ -1724,7 +1632,6 @@
       </div>
 
       <div class="space-y-6 mt-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-        <!-- Step 1 -->
         <div class="p-4 rounded-2xl glass-subcard">
           <h4 class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
             <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs">1</span>
@@ -1743,7 +1650,6 @@
           </div>
         </div>
 
-        <!-- Step 2 -->
         <div class="p-4 rounded-2xl glass-subcard">
           <h4 class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
             <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs">2</span>
@@ -1754,7 +1660,6 @@
           </p>
         </div>
 
-        <!-- Step 3: firestore.rules -->
         <div class="p-4 rounded-2xl glass-subcard">
           <div class="flex items-center justify-between mb-2">
             <h4 class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1780,7 +1685,7 @@
     </div>
   </div>
 
-  <!-- 8. USER AUTH MODAL (Login, Register, Reset, Profile) -->
+  <!-- 8. USER AUTH MODAL (Real Firebase Auth + Profile) -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass-modal rounded-3xl max-w-sm w-full p-6 my-8 relative">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-slate-800">
@@ -1798,6 +1703,9 @@
           </div>
           <h4 class="text-base font-extrabold text-slate-900 dark:text-white" id="profileModalName">Pengguna NadiDrive</h4>
           <p class="text-xs text-slate-500" id="profileModalEmail">user@nadidrive.my</p>
+          <div id="profileCloudPill" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-200">
+            <i class="fa-solid fa-cloud-check"></i> <span id="profileCloudStatusText">Mod Sesi Tempatan</span>
+          </div>
         </div>
 
         <div class="p-3.5 glass-subcard rounded-2xl space-y-2 text-xs">
@@ -1811,18 +1719,28 @@
           </div>
         </div>
 
-        <button onclick="handleLogout()" data-i18n="logoutBtn" class="w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/80 dark:border-rose-800/50 font-bold text-xs hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
-          Log Keluar dari Aplikasi
-        </button>
+        <div class="space-y-2">
+          <button type="button" onclick="forceSyncNow(); closeModal('authModal');" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-cloud-arrow-up"></i> <span>Segerak Data Awan Sekarang</span>
+          </button>
+          <button onclick="handleLogout()" data-i18n="logoutBtn" class="w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/80 dark:border-rose-800/50 font-bold text-xs hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
+            Log Keluar dari Aplikasi
+          </button>
+        </div>
       </div>
 
       <!-- Login / Register Form View -->
       <div id="authFormView" class="mt-4 space-y-4">
+        <div id="authFirebaseWarning" class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 flex items-start gap-2">
+          <i class="fa-solid fa-triangle-exclamation mt-0.5 text-amber-600"></i>
+          <span>Sila masukkan <strong>Konfigurasi Firebase</strong> terlebih dahulu supaya akaun anda diselaraskan merentasi semua peranti.</span>
+        </div>
+
         <div class="flex rounded-xl bg-slate-100/80 dark:bg-slate-800 p-1 text-xs font-bold border border-slate-200/70 dark:border-slate-700">
-          <button id="authTabLogin" onclick="switchAuthMode('login')" data-i18n="loginTab" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white">
+          <button type="button" id="authTabLogin" onclick="switchAuthMode('login')" data-i18n="loginTab" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white">
             Log Masuk
           </button>
-          <button id="authTabRegister" onclick="switchAuthMode('register')" data-i18n="registerTab" class="flex-1 py-1.5 rounded-lg text-slate-500 dark:text-slate-400">
+          <button type="button" id="authTabRegister" onclick="switchAuthMode('register')" data-i18n="registerTab" class="flex-1 py-1.5 rounded-lg text-slate-500 dark:text-slate-400">
             Daftar Baru
           </button>
         </div>
@@ -1830,26 +1748,26 @@
         <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3">
           <div id="authNameField" class="hidden">
             <label data-i18n="lblOwnerName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Pemilik</label>
-            <input type="text" id="authNameInput" placeholder="Cth: Muhammad Danial" class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200">
+            <input type="text" id="authNameInput" placeholder="Cth: Azryzan" class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200">
           </div>
 
           <div>
             <label data-i18n="lblEmail" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Alamat Emel</label>
-            <input type="email" id="authEmailInput" required placeholder="nama@gmail.com" class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200">
+            <input type="email" id="authEmailInput" required placeholder="azryzan@gmail.com" class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200">
           </div>
 
           <div>
             <label data-i18n="lblPassword" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Kata Laluan</label>
-            <input type="password" id="authPassInput" required placeholder="Minimum 6 aksara" class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200">
+            <input type="password" id="authPassInput" required minlength="6" placeholder="Minimum 6 aksara" class="w-full bg-white/80 dark:bg-slate-800 text-xs rounded-xl p-2.5 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-200">
           </div>
 
-          <button type="submit" id="authSubmitBtn" data-i18n="loginBtn" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-sm shadow-brand-600/20 transition mt-2">
+          <button type="submit" id="authSubmitBtn" data-i18n="loginBtn" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-bold text-xs shadow-sm shadow-brand-600/20 transition mt-2">
             Log Masuk
           </button>
         </form>
 
         <div class="text-center pt-2">
-          <button onclick="handlePasswordReset()" data-i18n="forgotPassLink" class="text-[11px] text-slate-500 hover:text-brand-600 dark:hover:text-brand-400">
+          <button type="button" onclick="handlePasswordReset()" data-i18n="forgotPassLink" class="text-[11px] text-slate-500 hover:text-brand-600 dark:hover:text-brand-400">
             Lupa Kata Laluan?
           </button>
         </div>
@@ -1868,7 +1786,6 @@
       </div>
 
       <div class="mt-4 space-y-4 text-xs">
-        <!-- Export & Import Data JSON -->
         <div class="p-4 rounded-2xl glass-subcard space-y-3">
           <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <i class="fa-solid fa-file-export text-brand-600"></i> <span data-i18n="backupJsonTitle">Sandaran Data Peribadi (JSON)</span>
@@ -1885,7 +1802,6 @@
           </div>
         </div>
 
-        <!-- Optional Custom Gemini API Key for GitHub Pages Deployment -->
         <div class="p-4 rounded-2xl glass-subcard space-y-2">
           <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <i class="fa-solid fa-robot text-brand-600"></i> <span data-i18n="aiApiKeyTitle">Kunci API Gemini AI (Pilihan GitHub Pages)</span>
@@ -1899,7 +1815,6 @@
           </div>
         </div>
 
-        <!-- Sample Mock Data for Testing -->
         <div class="p-4 rounded-2xl glass-subcard space-y-2">
           <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <i class="fa-solid fa-vial text-brand-600"></i> <span data-i18n="sampleDataTitle">Data Ujian Automotif Malaysia</span>
@@ -1910,7 +1825,6 @@
           </button>
         </div>
 
-        <!-- Reset All Data -->
         <div class="pt-2 text-center">
           <button onclick="requestResetAllData()" data-i18n="resetAllDataBtn" class="text-rose-500 hover:underline font-bold text-xs">
             Padam Semua Rekod & Mulakan Semula
@@ -1920,7 +1834,7 @@
     </div>
   </div>
 
-  <!-- 10. CONFIRMATION DIALOG MODAL (Replacement for confirm()) -->
+  <!-- 10. CONFIRMATION DIALOG MODAL -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-modal rounded-3xl max-w-sm w-full p-6 text-center">
       <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-800/50 flex items-center justify-center mx-auto mb-3 text-xl">
@@ -1940,7 +1854,7 @@
     </div>
   </div>
 
-  <!-- 11. IMAGE LIGHTBOX MODAL (View Spare Part Photos & Receipts) -->
+  <!-- 11. IMAGE LIGHTBOX MODAL -->
   <div id="imageLightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="max-w-3xl w-full flex flex-col items-center relative">
       <div class="w-full flex items-center justify-between text-white mb-3 px-1">
@@ -1966,10 +1880,9 @@
     </div>
   </div>
 
-  <!-- 12. ROADSIDE SOS BLACKBOX MODAL (FASA 1) -->
+  <!-- 12. ROADSIDE SOS BLACKBOX MODAL -->
   <div id="sosModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-modal rounded-3xl max-w-xl w-full p-5 sm:p-6 my-3 sm:my-8 relative max-h-[92dvh] overflow-y-auto custom-scrollbar border-2 border-rose-500/40">
-      <!-- High-Contrast SOS Header -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-slate-800">
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-lg shadow-md shadow-rose-600/30">
@@ -1986,7 +1899,6 @@
       </div>
 
       <div class="space-y-4 mt-4">
-        <!-- Active Vehicle Identity & Mandatory Tow Truck Rule -->
         <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3 shadow-md">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -1998,7 +1910,6 @@
             </span>
           </div>
 
-          <!-- Mandatory Tow Truck Specification Alert -->
           <div id="sosTowAlertBox" class="p-3 rounded-xl bg-rose-600/25 border border-rose-500/60 text-xs space-y-1">
             <div class="font-black text-rose-300 flex items-center gap-1.5 uppercase tracking-wide">
               <i class="fa-solid fa-triangle-exclamation"></i>
@@ -2010,7 +1921,6 @@
           </div>
         </div>
 
-        <!-- Quick-Editable Insurer, Battery Code & Tyre Size -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-2xl glass-subcard">
           <div>
             <label data-i18n="lblSosInsurer" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Syarikat Insurans / Takaful</label>
@@ -2035,7 +1945,6 @@
           </div>
         </div>
 
-        <!-- 1-Tap Emergency Hotlines (Insurer 24H, PLUS Ronda, 999) -->
         <div class="space-y-2">
           <span data-i18n="sosHotlinesHeading" class="block text-xs font-extrabold text-slate-800 dark:text-slate-200">Talian Bantuan Kecemasan 24 Jam (1-Klik Dail)</span>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -2060,7 +1969,6 @@
           </div>
         </div>
 
-        <!-- Live GPS Coordinates & WhatsApp Emergency Broadcast -->
         <div class="p-4 rounded-2xl glass-subcard space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -2092,7 +2000,6 @@
   <!-- 13. NADIDRIVE AI MECHANIC & SERVICE MANUAL KNOWLEDGE MODAL -->
   <div id="aiAssistantModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-md flex items-start sm:items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
     <div class="glass-modal rounded-3xl max-w-3xl w-full p-4 sm:p-6 my-2 sm:my-6 relative flex flex-col max-h-[93dvh]">
-      <!-- Modal Header -->
       <div class="flex items-center justify-between pb-3.5 border-b border-slate-200/70 dark:border-slate-800 shrink-0">
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-2xl bg-slate-900 text-teal-300 flex items-center justify-center text-lg shadow-sm border border-slate-700">
@@ -2113,7 +2020,6 @@
         </button>
       </div>
 
-      <!-- Segmented Sub-Tab Switcher: Chat AI vs Pustaka Manual Servis -->
       <div class="flex items-center justify-between gap-2 my-3 shrink-0">
         <div class="inline-flex items-center p-1 rounded-2xl glass-subcard gap-1">
           <button type="button" id="aiSubTabChatBtn" onclick="switchAiModalTab('chat')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-brand-600 text-white shadow-sm">
@@ -2129,9 +2035,7 @@
         </button>
       </div>
 
-      <!-- VIEW A: AI MECHANIC CHAT INTERFACE -->
       <div id="aiChatPanel" class="flex-1 flex flex-col min-h-0 space-y-3">
-        <!-- Quick Context Prompts -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar shrink-0">
           <button type="button" onclick="sendQuickAiPrompt('service_schedule')" class="px-3 py-1.5 rounded-xl bg-brand-50/90 dark:bg-brand-950/50 hover:bg-brand-100 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/50 text-[11px] font-bold whitespace-nowrap transition">
             <i class="fa-solid fa-calendar-check mr-1"></i> <span data-i18n="aiPromptSchedule">Jadual Servis Seterusnya</span>
@@ -2147,12 +2051,9 @@
           </button>
         </div>
 
-        <!-- Chat Messages Container -->
         <div id="aiChatMessagesContainer" class="flex-1 overflow-y-auto custom-scrollbar space-y-3 p-3.5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/75 border border-slate-200/70 dark:border-slate-800 min-h-[250px] max-h-[46vh]">
-          <!-- Populated dynamically -->
         </div>
 
-        <!-- Chat Input Bar -->
         <form onsubmit="handleAiChatSubmit(event)" class="flex items-center gap-2 pt-1 shrink-0">
           <input type="text" id="aiChatInput" data-i18n-placeholder="aiChatPlaceholder" placeholder="Tanya masalah enjin, bunyi pelik, jenis minyak gearbox atau rujuk manual..." class="flex-1 bg-white/95 dark:bg-slate-800 text-xs sm:text-sm rounded-2xl px-4 py-3 outline-none border border-slate-200/90 dark:border-slate-700 focus:border-brand-500 text-slate-800 dark:text-slate-100 shadow-sm">
           <button type="submit" id="aiChatSendBtn" class="px-4 sm:px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-bold text-xs sm:text-sm shadow-sm shadow-brand-600/20 transition flex items-center gap-1.5 shrink-0">
@@ -2161,9 +2062,7 @@
         </form>
       </div>
 
-      <!-- VIEW B: SERVICE & REPAIR MANUAL LIBRARY (PRIMARY AI SOURCE) -->
       <div id="aiManualPanel" class="hidden flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-1">
-        <!-- Add / Upload Manual Form -->
         <form onsubmit="handleSaveServiceManual(event)" class="p-4 rounded-2xl glass-subcard space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -2184,7 +2083,6 @@
             </div>
           </div>
 
-          <!-- Optional Manual Attachment Preview (Image / PDF file stored) -->
           <div id="manualFileBadge" class="hidden px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200/80 dark:border-brand-800/50 text-[11px] text-brand-700 dark:text-brand-300 font-semibold flex items-center justify-between">
             <span id="manualFileNameText">Fail dilampirkan</span>
             <button type="button" onclick="clearManualFileAttachment()" class="text-rose-500 hover:underline font-bold ml-2">Padam</button>
@@ -2209,18 +2107,16 @@
           </div>
         </form>
 
-        <!-- Saved Manuals List for Active Vehicle -->
         <div class="space-y-2.5">
           <h4 data-i18n="savedManualsListTitle" class="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Buku Manual & Rujukan Disimpan untuk Kenderaan Ini</h4>
           <div id="serviceManualsListContainer" class="space-y-2.5">
-            <!-- Dynamically populated -->
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 14. FLOATING AI MECHANIC BUTTON (Bottom-Left Quick Access) -->
+  <!-- 14. FLOATING AI MECHANIC BUTTON -->
   <button type="button" onclick="openAiAssistantModal()" class="fixed bottom-20 md:bottom-6 left-4 z-40 group flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-slate-900 hover:bg-brand-700 text-white shadow-lg shadow-slate-900/25 border border-white/15 transition active:scale-95" data-i18n-title="openAiMechanicBtn" title="Pembantu Mekanik & Manual AI">
     <span class="w-7 h-7 rounded-full bg-brand-500/25 text-teal-300 flex items-center justify-center text-xs">
       <i class="fa-solid fa-robot"></i>
@@ -2232,17 +2128,28 @@
   <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
   <!-- ========================================================
-       APPLICATION JAVASCRIPT LOGIC (Modular Vanilla JS + i18n)
+       APPLICATION JAVASCRIPT LOGIC + REAL-TIME FIREBASE SYNC
   ======================================================== -->
-  <script>
-    /**
-     * NADIDRIVE - CORE ENGINE
-     * Petronas Green & Frosted Glass Minimalist UI
-     * Concept 1 Logo: Pulse Monogram N (Carbon Obsidian Backdrop)
-     * Full Bilingual Support: Bahasa Melayu (Malaysia) & English
-     */
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // --- State Storage ---
     const APP_STATE_KEY = 'autocare_my_store_v1';
     const FIREBASE_CONFIG_KEY = 'autocare_firebase_custom_cfg';
     const GEMINI_API_KEY_STORAGE = 'nadidrive_gemini_api_key_v1';
@@ -2250,12 +2157,20 @@
 
     let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'ms';
     let isProcessingVehiclePhoto = false;
-    let activeServiceSubTab = 'mechanical'; // 'mechanical' | 'wash'
-    let activeAiSubTab = 'chat'; // 'chat' | 'manual'
+    let activeServiceSubTab = 'mechanical';
+    let activeAiSubTab = 'chat';
     let isAiThinking = false;
     let aiChatHistoryByVehicle = {};
+    let authMode = 'login';
 
-    // --- Bilingual Dictionary (Bahasa Melayu Standard Malaysia & English) ---
+    // Real Firebase Runtime Instances
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbUser = null;
+    let fbUnsubscribeSnapshot = null;
+    let isApplyingCloudSnapshot = false;
+
     const translations = {
       ms: {
         pageTitle: 'NadiDrive | Log Servis Digital & Analisis Kenderaan',
@@ -2263,7 +2178,7 @@
         addVehicleBtnTitle: 'Tambah Kenderaan Baru',
         toggleThemeTitle: 'Tukar Tema',
         settingsBtnTitle: 'Tetapan & Sandaran',
-        accountDefault: 'Akaun',
+        accountDefault: 'Log Masuk',
         addVehicleShort: '+ Kenderaan',
         noVehiclesOption: '(Tiada Kenderaan)',
         navDashboard: 'Dashboard',
@@ -2408,9 +2323,9 @@
         toastSosCopied: 'Mesej kecemasan SOS disalin ke papan keratan!',
         toastGpsFound: 'Koordinat GPS berjaya dikesan!',
         toastGpsFailed: 'Gagal mengesan GPS. Pastikan kebenaran lokasi diaktifkan.',
-        syncStatusTitleLocal: 'Mod Penyimpanan Peranti & Awan',
-        syncStatusSubLocal: 'Data kenderaan anda disimpan dalam sesi peranti dan diselaraskan ke Cloud Firestore mengikut konfigurasi pengguna.',
-        syncStatusTitleCloud: 'Disambungkan ke Firebase Firestore',
+        syncStatusTitleLocal: 'Mod Penyimpanan Peranti Sahaja (Belum Disegerak ke Awan)',
+        syncStatusSubLocal: 'Klik "Konfigurasi Firebase" & log masuk akaun anda untuk menyelaraskan data merentasi telefon dan komputer.',
+        syncStatusTitleCloud: 'Disambungkan ke Cloud Firestore (Segerak Masa Nyata)',
         firebaseConfigBtn: 'Konfigurasi Firebase',
         cardCurrentOdo: 'Odometer Terkini',
         cardNextService: 'Servis Seterusnya',
@@ -2596,8 +2511,8 @@
         lblDocCategory: 'Kategori Dokumen *',
         lblChooseFile: 'Pilih Fail / Gambar *',
         firebaseModalTitle: 'Konfigurasi Firebase Pengguna',
-        firebaseModalDesc: 'Aplikasi ini sedia berjalan serta-merta menggunakan storan sesi selamat. Untuk menyelaraskan data merentasi telefon Android, komputer riba, dan peranti lain melalui Cloud Firestore, tampalkan JSON konfigurasi Web Firebase anda di bawah.',
-        firebaseModalNote: 'Konfigurasi ini disimpan secara peribadi dalam pelayar anda dan tidak akan disiarkan ke repositori GitHub awam.',
+        firebaseModalDesc: 'Tampalkan objek JSON konfigurasi Web Firebase (apiKey, authDomain, projectId, dll.) supaya akaun anda menyelaraskan data merentasi telefon dan komputer secara masa nyata.',
+        firebaseModalNote: 'Konfigurasi ini disimpan secara peribadi dalam pelayar peranti ini dan tidak disiarkan ke GitHub.',
         clearFirebaseBtn: 'Kosongkan & Kembali ke Mod Sesi',
         closeBtn: 'Tutup',
         saveConnectBtn: 'Simpan & Sambungkan',
@@ -2639,7 +2554,7 @@
         confirmResetAllDesc: 'Adakah anda pasti mahu memadam semua kenderaan, servis, dan tetapan daripada peranti ini? Tindakan ini tidak boleh dikembalikan.',
         toastVehicleSwitched: 'Kenderaan ditukar: ',
         toastVehicleUpdated: 'Profil kenderaan dikemaskini!',
-        toastVehicleAdded: 'Kenderaan baru berjaya didaftarkan!',
+        toastVehicleAdded: 'New vehicle registered!',
         toastVehicleDeleted: 'Kenderaan berjaya dipadam.',
         toastRegisterVehicleFirst: 'Sila daftar kenderaan terlebih dahulu.',
         toastTemplateInserted: 'Templat nota pemeriksaan dimasukkan!',
@@ -2653,7 +2568,7 @@
         toastDocSaved: 'Dokumen berjaya disimpan!',
         toastDocDeleted: 'Dokumen dipadam.',
         toastPdfDownloaded: 'Buku Servis PDF berjaya dijana & dimuat turun!',
-        toastLoginSuccess: 'Log masuk berjaya! Selamat datang, ',
+        toastLoginSuccess: 'Log masuk awan berjaya! Selamat datang, ',
         toastLogoutSuccess: 'Anda telah log keluar.',
         toastEnterEmailReset: 'Sila masukkan emel anda untuk pemulihan kata laluan.',
         toastResetLinkSent: 'Pautan pemulihan kata laluan telah dihantar ke: ',
@@ -2662,7 +2577,7 @@
         toastJsonInvalid: 'Format fail JSON tidak sah.',
         toastSampleLoaded: 'Contoh data Myvi & Proton X50 dimuatkan!',
         toastDbReset: 'Pangkalan data telah diset semula.',
-        toastFirebaseSaved: 'Konfigurasi Firebase disimpan!',
+        toastFirebaseSaved: 'Konfigurasi Firebase disimpan! Sila log masuk akaun anda.',
         toastFirebaseInvalid: 'Format JSON Firebase tidak sah. Sila semak semula.',
         toastLocalModeBack: 'Kembali ke mod penyimpanan peranti.',
         toastRulesCopied: 'Peraturan Firestore disalin ke papan keratan!',
@@ -2688,7 +2603,7 @@
         addVehicleBtnTitle: 'Add New Vehicle',
         toggleThemeTitle: 'Switch Theme',
         settingsBtnTitle: 'Settings & Backup',
-        accountDefault: 'Account',
+        accountDefault: 'Sign In',
         addVehicleShort: '+ Vehicle',
         noVehiclesOption: '(No Vehicles)',
         navDashboard: 'Dashboard',
@@ -2833,9 +2748,9 @@
         toastSosCopied: 'SOS emergency message copied to clipboard!',
         toastGpsFound: 'GPS coordinates captured successfully!',
         toastGpsFailed: 'Unable to detect GPS. Please enable location permissions.',
-        syncStatusTitleLocal: 'Device & Cloud Storage Mode',
-        syncStatusSubLocal: 'Your vehicle records are stored safely in your device session and sync to Cloud Firestore when configured.',
-        syncStatusTitleCloud: 'Connected to Firebase Firestore',
+        syncStatusTitleLocal: 'Local Device Storage Mode (Not Synced to Cloud Yet)',
+        syncStatusSubLocal: 'Click "Firebase Config" & sign in to sync your vehicle records across phone and computer.',
+        syncStatusTitleCloud: 'Connected to Cloud Firestore (Real-Time Sync)',
         firebaseConfigBtn: 'Firebase Config',
         cardCurrentOdo: 'Current Odometer',
         cardNextService: 'Next Service',
@@ -3021,7 +2936,7 @@
         lblDocCategory: 'Document Category *',
         lblChooseFile: 'Select File / Image *',
         firebaseModalTitle: 'User Firebase Configuration',
-        firebaseModalDesc: 'This app works out-of-the-box using secure local device storage. To sync records across your Android phone, laptop, and other devices via Cloud Firestore, paste your Firebase Web Config JSON below.',
+        firebaseModalDesc: 'Paste your Firebase Web Config JSON (apiKey, authDomain, projectId, etc.) below to sync records in real time across your phone and computer.',
         firebaseModalNote: 'This configuration is stored privately in your browser and is never published to public GitHub repositories.',
         clearFirebaseBtn: 'Clear & Return to Local Mode',
         closeBtn: 'Close',
@@ -3078,7 +2993,7 @@
         toastDocSaved: 'Document saved successfully!',
         toastDocDeleted: 'Document deleted.',
         toastPdfDownloaded: 'Service Book PDF generated & downloaded!',
-        toastLoginSuccess: 'Logged in successfully! Welcome, ',
+        toastLoginSuccess: 'Cloud login successful! Welcome, ',
         toastLogoutSuccess: 'You have been logged out.',
         toastEnterEmailReset: 'Please enter your email address for password reset.',
         toastResetLinkSent: 'Password reset link has been sent to: ',
@@ -3087,11 +3002,11 @@
         toastJsonInvalid: 'Invalid JSON file format.',
         toastSampleLoaded: 'Perodua Myvi & Proton X50 sample data loaded!',
         toastDbReset: 'Application database has been reset.',
-        toastFirebaseSaved: 'Firebase configuration saved!',
+        toastFirebaseSaved: 'Firebase configuration saved! Please sign in to your account.',
         toastFirebaseInvalid: 'Invalid Firebase JSON format. Please check again.',
         toastLocalModeBack: 'Switched back to local device storage mode.',
         toastRulesCopied: 'Firestore rules copied to clipboard!',
-        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec'],
+        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
         pdfPrintDate: 'Report Generated Date',
         pdfVehicleProfile: 'VEHICLE PROFILE',
         pdfVehicleType: 'Vehicle Type',
@@ -3132,7 +3047,6 @@
       const taglineEl = document.getElementById('appTagline');
       if (taglineEl) taglineEl.textContent = t('tagline');
 
-      // Update switcher pills
       const btnMs = document.getElementById('langBtnMs');
       const btnEn = document.getElementById('langBtnEn');
       if (btnMs && btnEn) {
@@ -3145,40 +3059,30 @@
         }
       }
 
-      // Apply data-i18n text
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (key) el.textContent = t(key);
       });
 
-      // Apply data-i18n-placeholder
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
         if (key) el.setAttribute('placeholder', t(key));
       });
 
-      // Apply data-i18n-title
       document.querySelectorAll('[data-i18n-title]').forEach(el => {
         const key = el.getAttribute('data-i18n-title');
         if (key) el.setAttribute('title', t(key));
       });
 
-      // Update connection banner text if not connected to custom firebase
-      const hasCustomFirebase = !!localStorage.getItem(FIREBASE_CONFIG_KEY);
-      if (!hasCustomFirebase) {
-        const titleEl = document.getElementById('syncStatusTitle');
-        const subEl = document.getElementById('syncStatusSubtitle');
-        if (titleEl) titleEl.textContent = t('syncStatusTitleLocal');
-        if (subEl) subEl.textContent = t('syncStatusSubLocal');
-      }
+      updateCloudSyncStatusBanner();
     }
 
     let appData = {
       user: {
         id: 'user_local_my',
         name: 'Pemilik Kenderaan',
-        email: 'pemilik@nadidrive.my',
-        isLoggedIn: true
+        email: '',
+        isLoggedIn: false
       },
       activeVehicleId: null,
       vehicles: [],
@@ -3190,42 +3094,251 @@
       serviceManuals: []
     };
 
-    // Temporary state for multiple photos in the Service Modal
     let currentServicePhotos = [];
-
-    // Lightbox state
     let lightboxPhotos = [];
     let lightboxCurrentIndex = 0;
 
-    // Chart instances
     let dashFuelChartInstance = null;
     let monthlyCostChartInstance = null;
     let categoryExpenseChartInstance = null;
-
-    // Current Action confirmation callback holder
     let onConfirmAction = null;
 
-    // --- Firestore Security Rules String ---
     const firestoreRulesCode = `rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // NadiDrive - User Isolative Security Rules
-    match /artifacts/{appId}/users/{userId}/{document=**} {
+    // Setiap pengguna hanya dibenarkan membaca & menulis data miliknya sendiri
+    match /users/{userId}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
-    
-    match /artifacts/{appId}/public/data/{document=**} {
-      allow read: if true;
-      allow write: if request.auth != null;
+    match /artifacts/{appId}/users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }`;
 
     // ========================================================
+    // REAL-TIME FIREBASE AUTH & CLOUD FIRESTORE ENGINE
+    // ========================================================
+    function parseFlexibleFirebaseConfig(rawText) {
+      const cleaned = rawText
+        .replace(/\/\/.*$/gm, '')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace === -1 || lastBrace === -1) {
+        throw new Error('Missing JSON braces');
+      }
+      let objBlock = cleaned.slice(firstBrace, lastBrace + 1);
+      // Support unquoted JS object keys pasted directly from Firebase Console
+      objBlock = objBlock.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+      objBlock = objBlock.replace(/,\s*}/g, '}');
+      const parsed = JSON.parse(objBlock);
+      if (!parsed.apiKey || !parsed.projectId) {
+        throw new Error('Missing apiKey or projectId');
+      }
+      return parsed;
+    }
+
+    async function initFirebaseFromSavedConfig() {
+      const raw = localStorage.getItem(FIREBASE_CONFIG_KEY);
+      if (!raw) {
+        fbApp = null;
+        fbAuth = null;
+        fbDb = null;
+        fbUser = null;
+        updateCloudSyncStatusBanner();
+        return false;
+      }
+
+      try {
+        const cfg = JSON.parse(raw);
+        const cfgInput = document.getElementById('firebaseConfigInput');
+        if (cfgInput) cfgInput.value = JSON.stringify(cfg, null, 2);
+
+        if (fbUnsubscribeSnapshot) {
+          fbUnsubscribeSnapshot();
+          fbUnsubscribeSnapshot = null;
+        }
+        const existingApps = getApps();
+        for (const oldApp of existingApps) {
+          await deleteApp(oldApp);
+        }
+
+        fbApp = initializeApp(cfg);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+
+        onAuthStateChanged(fbAuth, async (user) => {
+          fbUser = user;
+          if (user) {
+            appData.user = {
+              id: user.uid,
+              name: user.displayName || (user.email ? user.email.split('@')[0] : 'Pengguna'),
+              email: user.email || '',
+              isLoggedIn: true
+            };
+            persistLocalOnly();
+            updateCloudSyncStatusBanner();
+            updateUserProfileUI();
+            await attachCloudRealtimeListener(user.uid);
+          } else {
+            if (fbUnsubscribeSnapshot) {
+              fbUnsubscribeSnapshot();
+              fbUnsubscribeSnapshot = null;
+            }
+            appData.user.isLoggedIn = false;
+            updateCloudSyncStatusBanner();
+            updateUserProfileUI();
+          }
+        });
+
+        updateCloudSyncStatusBanner();
+        return true;
+      } catch (err) {
+        console.error('Firebase initialization failed:', err);
+        updateCloudSyncStatusBanner();
+        return false;
+      }
+    }
+
+    async function attachCloudRealtimeListener(uid) {
+      if (!fbDb || !uid) return;
+      if (fbUnsubscribeSnapshot) {
+        fbUnsubscribeSnapshot();
+        fbUnsubscribeSnapshot = null;
+      }
+
+      const userStateRef = doc(fbDb, 'users', uid, 'appState', 'main');
+
+      try {
+        const initialSnap = await getDoc(userStateRef);
+        if (initialSnap.exists()) {
+          applyIncomingCloudData(initialSnap.data());
+        } else {
+          // First-time cloud login on this account: upload local records to Firestore
+          await pushStateToFirestore();
+        }
+      } catch (err) {
+        console.error('Initial Firestore fetch error:', err);
+        showToast('Ralat membaca Firestore: ' + (err.message || err.code), 'error');
+      }
+
+      // Real-time listener for instant sync across devices
+      fbUnsubscribeSnapshot = onSnapshot(
+        userStateRef,
+        (docSnap) => {
+          if (docSnap.exists() && !docSnap.metadata.hasPendingWrites) {
+            applyIncomingCloudData(docSnap.data());
+          }
+        },
+        (err) => {
+          console.error('Firestore onSnapshot error:', err);
+        }
+      );
+    }
+
+    function applyIncomingCloudData(cloudPayload) {
+      if (!cloudPayload || typeof cloudPayload !== 'object') return;
+      isApplyingCloudSnapshot = true;
+      try {
+        const currentUserKeep = { ...appData.user };
+        appData = {
+          user: currentUserKeep,
+          activeVehicleId: cloudPayload.activeVehicleId || null,
+          vehicles: Array.isArray(cloudPayload.vehicles) ? cloudPayload.vehicles : [],
+          services: Array.isArray(cloudPayload.services) ? cloudPayload.services : [],
+          washRecords: Array.isArray(cloudPayload.washRecords) ? cloudPayload.washRecords : [],
+          fuelRecords: Array.isArray(cloudPayload.fuelRecords) ? cloudPayload.fuelRecords : [],
+          reminders: Array.isArray(cloudPayload.reminders) ? cloudPayload.reminders : [],
+          documents: Array.isArray(cloudPayload.documents) ? cloudPayload.documents : [],
+          serviceManuals: Array.isArray(cloudPayload.serviceManuals) ? cloudPayload.serviceManuals : []
+        };
+        if (!appData.activeVehicleId && appData.vehicles.length > 0) {
+          appData.activeVehicleId = appData.vehicles[0].id;
+        }
+        persistLocalOnly();
+        refreshAllUI();
+      } finally {
+        isApplyingCloudSnapshot = false;
+      }
+    }
+
+    async function pushStateToFirestore() {
+      if (!fbDb || !fbUser || isApplyingCloudSnapshot) return false;
+      try {
+        const userStateRef = doc(fbDb, 'users', fbUser.uid, 'appState', 'main');
+        const payload = {
+          activeVehicleId: appData.activeVehicleId || null,
+          vehicles: appData.vehicles || [],
+          services: appData.services || [],
+          washRecords: appData.washRecords || [],
+          fuelRecords: appData.fuelRecords || [],
+          reminders: appData.reminders || [],
+          documents: appData.documents || [],
+          serviceManuals: appData.serviceManuals || [],
+          ownerEmail: fbUser.email || '',
+          updatedAt: serverTimestamp()
+        };
+        await setDoc(userStateRef, payload);
+        return true;
+      } catch (err) {
+        console.error('Firestore write error:', err);
+        showToast('Gagal menyegerak ke awan: ' + (err.message || err.code), 'error');
+        return false;
+      }
+    }
+
+    window.forceSyncNow = async function() {
+      if (!fbDb || !fbUser) {
+        openModal('authModal');
+        showToast('Sila log masuk akaun Firebase anda dahulu untuk segerak awan.', 'info');
+        return;
+      }
+      const ok = await pushStateToFirestore();
+      if (ok) {
+        showToast('Data berjaya disegerakkan ke Cloud Firestore!', 'success');
+      }
+    };
+
+    function updateCloudSyncStatusBanner() {
+      const hasConfig = !!localStorage.getItem(FIREBASE_CONFIG_KEY);
+      const titleEl = document.getElementById('syncStatusTitle');
+      const subEl = document.getElementById('syncStatusSubtitle');
+      const syncNowBtn = document.getElementById('manualSyncNowBtn');
+      const dotEl = document.getElementById('cloudBadgeDot');
+      const authWarn = document.getElementById('authFirebaseWarning');
+      const profileCloudText = document.getElementById('profileCloudStatusText');
+
+      if (authWarn) {
+        authWarn.classList.toggle('hidden', hasConfig);
+      }
+
+      if (hasConfig && fbUser) {
+        if (titleEl) titleEl.textContent = `${t('syncStatusTitleCloud')} • ${fbUser.email}`;
+        if (subEl) subEl.textContent = 'Semua perubahan pada telefon dan komputer diselaraskan secara automatik masa nyata.';
+        if (syncNowBtn) syncNowBtn.classList.remove('hidden');
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        if (profileCloudText) profileCloudText.textContent = `Awan Aktif (${fbUser.email})`;
+      } else if (hasConfig && !fbUser) {
+        if (titleEl) titleEl.textContent = 'Firebase Sedia — Sila Log Masuk Akaun Anda';
+        if (subEl) subEl.textContent = 'Klik butang Akaun di penjuru kanan atas dan log masuk untuk menarik data daripada awan.';
+        if (syncNowBtn) syncNowBtn.classList.add('hidden');
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (profileCloudText) profileCloudText.textContent = 'Belum Log Masuk Awan';
+      } else {
+        if (titleEl) titleEl.textContent = t('syncStatusTitleLocal');
+        if (subEl) subEl.textContent = t('syncStatusSubLocal');
+        if (syncNowBtn) syncNowBtn.classList.add('hidden');
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-slate-300';
+        if (profileCloudText) profileCloudText.textContent = 'Mod Sesi Tempatan';
+      }
+    }
+
+    // ========================================================
     // INITIALIZATION & EVENT LISTENERS
     // ========================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       initTheme();
       loadStoredData();
       renderFirestoreRulesCode();
@@ -3234,9 +3347,9 @@ service cloud.firestore {
       registerInlineServiceWorker();
       applyStaticTranslations();
       refreshAllUI();
+      await initFirebaseFromSavedConfig();
     });
 
-    // Theme Management (Light White Glass Default, Optional Dark Toggle)
     function initTheme() {
       const isDark = localStorage.getItem('autocare_theme') === 'dark';
       if (isDark) {
@@ -3277,7 +3390,7 @@ service cloud.firestore {
       if (keyInput && savedKey) keyInput.value = savedKey;
     }
 
-    function persistData() {
+    function persistLocalOnly() {
       try {
         localStorage.setItem(APP_STATE_KEY, JSON.stringify(appData));
         return true;
@@ -3288,14 +3401,22 @@ service cloud.firestore {
       }
     }
 
+    function persistData() {
+      const localOk = persistLocalOnly();
+      if (fbDb && fbUser && !isApplyingCloudSnapshot) {
+        pushStateToFirestore();
+      }
+      return localOk;
+    }
+
     function loadInitialSeedData() {
       const carId = 'veh_myvi_01';
       appData = {
         user: {
           id: 'user_malaysia_demo',
-          name: 'Ahmad Faiz',
-          email: 'ahmad.faiz@nadidrive.my',
-          isLoggedIn: true
+          name: 'Pemilik Kenderaan',
+          email: '',
+          isLoggedIn: false
         },
         activeVehicleId: carId,
         vehicles: [
@@ -3325,33 +3446,6 @@ service cloud.firestore {
             ncdPercent: 55,
             annualRoadtaxBudget: 90,
             annualServiceBudget: 850
-          },
-          {
-            id: 'veh_x50_02',
-            type: 'SUV / 4x4',
-            plate: 'WYY 7341',
-            brand: 'Proton',
-            model: 'X50 1.5 TGDi Flagship',
-            year: 2023,
-            engine: '1477cc 3-Cyl Turbo',
-            transmission: 'Dual Clutch',
-            fuelType: 'RON95',
-            odometer: 32000,
-            roadtaxExpiry: '2027-02-10',
-            insuranceExpiry: '2027-02-10',
-            notes: 'Waranti Pusat Servis Proton.',
-            photo: '',
-            insurer: 'Allianz',
-            batterySpec: 'DIN60L',
-            tyreSize: '215/55 R18',
-            drivingProfile: 'highway',
-            batteryInstallDate: '2025-11-01',
-            tyreDotCode: '1223',
-            tyreInstallOdo: 0,
-            sumInsured: 82000,
-            ncdPercent: 45,
-            annualRoadtaxBudget: 120,
-            annualServiceBudget: 1200
           }
         ],
         services: [
@@ -3365,104 +3459,21 @@ service cloud.firestore {
             items: [
               { name: 'Minyak Enjin Fully Synthetic 0W-20 (3.5L)', qty: 1, unitPrice: 165.00, total: 165.00 },
               { name: 'Penapis Minyak Hitam (Oil Filter)', qty: 1, unitPrice: 18.50, total: 18.50 },
-              { name: 'Gasket Drain Plug & Washer', qty: 1, unitPrice: 4.50, total: 4.50 },
-              { name: 'Minyak Gearbox D-CVT Fluid (3L)', qty: 1, unitPrice: 120.00, total: 120.00 },
-              { name: 'Penapis Udara Enjin (Air Filter)', qty: 1, unitPrice: 45.00, total: 45.00 }
+              { name: 'Minyak Gearbox D-CVT Fluid (3L)', qty: 1, unitPrice: 120.00, total: 120.00 }
             ],
             laborCost: 95.00,
             taxCost: 0.00,
             discount: 15.00,
-            grandTotal: 433.00,
+            grandTotal: 383.50,
             nextServiceDate: '2027-02-10',
             nextServiceOdo: 50000,
             notes: 'Brek pad depan baki 50%. Bateri sihat 12.6V.',
             photos: [],
             receipt: ''
-          },
-          {
-            id: 'srv_02',
-            vehicleId: carId,
-            date: '2026-02-14',
-            odometer: 30000,
-            category: 'Servis Berkala Minor',
-            workshop: 'Pusat Servis Perodua Balakong',
-            items: [
-              { name: 'Minyak Enjin Fully Synthetic 0W-20', qty: 1, unitPrice: 160.00, total: 160.00 },
-              { name: 'Oil Filter Original', qty: 1, unitPrice: 18.00, total: 18.00 }
-            ],
-            laborCost: 60.00,
-            taxCost: 0.00,
-            discount: 0.00,
-            grandTotal: 238.00,
-            nextServiceDate: '2026-08-14',
-            nextServiceOdo: 40000,
-            notes: 'Alignment dan balancing tayar dilakukan.',
-            photos: [],
-            receipt: ''
           }
         ],
-        washRecords: [
-          {
-            id: 'wash_01',
-            vehicleId: carId,
-            date: '2026-11-16',
-            type: 'Wash & Water Wax',
-            shop: 'AutoSpa Snow Wash Bukit Jalil',
-            cost: 22.00,
-            odometer: 48450,
-            notes: 'Snow wash + vakum karpet + lapisan water wax kalis hujan.',
-            photo: ''
-          },
-          {
-            id: 'wash_02',
-            vehicleId: carId,
-            date: '2026-10-28',
-            type: 'Snow Wash & Vacuum',
-            shop: 'Pusat Cuci Kereta Sri Petaling',
-            cost: 15.00,
-            odometer: 48020,
-            notes: 'Cuci biasa & kilat tayar.',
-            photo: ''
-          }
-        ],
-        fuelRecords: [
-          {
-            id: 'fuel_01',
-            vehicleId: carId,
-            date: '2026-11-02',
-            odometer: 48500,
-            type: 'RON95',
-            station: 'Petronas Bukit Jalil',
-            cost: 65.00,
-            pricePerLiter: 2.05,
-            liters: 31.71,
-            isFullTank: true
-          },
-          {
-            id: 'fuel_02',
-            vehicleId: carId,
-            date: '2026-10-22',
-            odometer: 47980,
-            type: 'RON95',
-            station: 'Shell Sg Besi Highway',
-            cost: 70.00,
-            pricePerLiter: 2.05,
-            liters: 34.15,
-            isFullTank: true
-          },
-          {
-            id: 'fuel_03',
-            vehicleId: carId,
-            date: '2026-10-10',
-            odometer: 47450,
-            type: 'RON95',
-            station: 'BHPetrol Cheras',
-            cost: 60.00,
-            pricePerLiter: 2.05,
-            liters: 29.27,
-            isFullTank: true
-          }
-        ],
+        washRecords: [],
+        fuelRecords: [],
         reminders: [
           {
             id: 'rem_01',
@@ -3472,57 +3483,12 @@ service cloud.firestore {
             targetOdo: 50000,
             notes: 'Minyak Fully Synthetic 0W-20 & filter',
             completed: false
-          },
-          {
-            id: 'rem_02',
-            vehicleId: carId,
-            title: 'Cukai Jalan (Road Tax)',
-            targetDate: '2026-12-15',
-            targetOdo: null,
-            notes: 'Perbaharui melalui aplikasi MyJPJ atau MyEG',
-            completed: false
-          },
-          {
-            id: 'rem_03',
-            vehicleId: carId,
-            title: 'Insurans / Takaful Kenderaan',
-            targetDate: '2026-12-15',
-            targetOdo: null,
-            notes: 'NCD 55% - Takaful Ikhlas / Etiqa',
-            completed: false
           }
         ],
-        documents: [
-          {
-            id: 'doc_01',
-            vehicleId: carId,
-            title: 'Salinan Geran Digital (VOC)',
-            category: 'Geran Kenderaan (VOC)',
-            date: '2026-01-10',
-            fileBase64: ''
-          }
-        ],
-        serviceManuals: [
-          {
-            id: 'man_myvi_01',
-            vehicleId: carId,
-            title: 'Buku Manual Pemilik Perodua Myvi 1.5 (D-CVT) — Spesifikasi Rasmi',
-            date: '2026-01-10',
-            fileName: 'Manual_Perodua_Myvi_1.5.txt',
-            fileBase64: '',
-            content: `[SPESIFIKASI CECAIR & PENYELENGGARAAN PERODUA MYVI 1.5 D-CVT]
-• Minyak Enjin: 0W-20 API SN/SP Fully Synthetic (Kapasiti: 3.3L tanpa filter, 3.5L dengan oil filter). Selang tukar: Setiap 10,000 KM atau 6 bulan.
-• Minyak Transmisi: Perodua D-CVT Fluid sahaja (DILARANG guna minyak ATF biasa). Periksa setiap 20,000 KM, tukar setiap 40,000 KM (atau 30,000 KM untuk pemanduan bandar sesak).
-• Cecair Penyejuk (Coolant): Perodua Long Life Coolant (Pra-campur 50/50). Tukar setiap 40,000 KM / 2 tahun.
-• Minyak Brek: DOT 3 atau DOT 4. Tukar setiap 40,000 KM / 2 tahun.
-• Palam Pencucuh (Spark Plug): Iridium. Tukar setiap 100,000 KM.
-• Penapis Udara Enjin (Air Filter): Bersihkan setiap 10,000 KM, tukar setiap 20,000 KM.
-• Tekanan Angin Tayar (185/55 R15): Depan 220 kPa (32 PSI), Belakang 210 kPa (30 PSI).
-• Bateri: Jenis NS60L (46B24L) 12V. Jangan cabut terminal bateri semasa enjin hidup.`
-          }
-        ]
+        documents: [],
+        serviceManuals: []
       };
-      persistData();
+      persistLocalOnly();
     }
 
     // ========================================================
@@ -3530,13 +3496,9 @@ service cloud.firestore {
     // ========================================================
     function navigateTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      
       const target = document.getElementById('tab-' + tabId);
-      if (target) {
-        target.classList.remove('hidden');
-      }
+      if (target) target.classList.remove('hidden');
 
-      // Update Desktop Buttons (Petronas Green active border & text)
       document.querySelectorAll('.tab-btn').forEach(btn => {
         if (btn.getAttribute('data-tab') === tabId) {
           btn.classList.add('border-brand-600', 'text-brand-600', 'dark:text-brand-400');
@@ -3547,7 +3509,6 @@ service cloud.firestore {
         }
       });
 
-      // Update Mobile Buttons
       document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
         if (btn.getAttribute('data-tab') === tabId) {
           btn.classList.add('text-brand-600', 'dark:text-brand-400');
@@ -3558,23 +3519,14 @@ service cloud.firestore {
         }
       });
 
-      if (tabId === 'dashboard') {
-        updateDashboard();
-      } else if (tabId === 'vehicles') {
-        renderGarage();
-      } else if (tabId === 'services') {
-        switchServiceSubTab(activeServiceSubTab);
-      } else if (tabId === 'fuel') {
-        renderFuel();
-      } else if (tabId === 'reminders') {
-        renderReminders();
-      } else if (tabId === 'smart') {
-        renderSmartHub();
-      } else if (tabId === 'expenses') {
-        renderExpenses();
-      } else if (tabId === 'documents') {
-        renderDocuments();
-      }
+      if (tabId === 'dashboard') updateDashboard();
+      else if (tabId === 'vehicles') renderGarage();
+      else if (tabId === 'services') switchServiceSubTab(activeServiceSubTab);
+      else if (tabId === 'fuel') renderFuel();
+      else if (tabId === 'reminders') renderReminders();
+      else if (tabId === 'smart') renderSmartHub();
+      else if (tabId === 'expenses') renderExpenses();
+      else if (tabId === 'documents') renderDocuments();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3586,7 +3538,6 @@ service cloud.firestore {
 
     function switchServiceSubTab(subTab) {
       activeServiceSubTab = subTab === 'wash' ? 'wash' : 'mechanical';
-
       const mechBtn = document.getElementById('subTabMechanicalBtn');
       const washBtn = document.getElementById('subTabWashBtn');
       const mechView = document.getElementById('mechanicalServiceView');
@@ -3697,7 +3648,6 @@ service cloud.firestore {
         return;
       }
 
-      // Populate Active Vehicle Identity
       document.getElementById('activeVehiclePlate').textContent = activeCar.plate;
       document.getElementById('activeVehicleName').textContent = `${activeCar.brand} ${activeCar.model}`;
       document.getElementById('activeVehicleSpecs').textContent = `${activeCar.year} • ${activeCar.transmission} • ${activeCar.engine || ''} • ${activeCar.fuelType}`;
@@ -3705,7 +3655,6 @@ service cloud.firestore {
       document.getElementById('dashOdometer').textContent = Number(activeCar.odometer || 0).toLocaleString();
       document.getElementById('dashOdometerSub').textContent = `${activeCar.plate} (${activeCar.brand})`;
 
-      // Update Last Wash Tracker Badge on Active Vehicle Card
       const washBadgeEl = document.getElementById('activeVehicleWashBadge');
       const washTextEl = document.getElementById('activeVehicleWashText');
       if (washBadgeEl && washTextEl) {
@@ -3731,7 +3680,6 @@ service cloud.firestore {
         }
       }
 
-      // Show or Hide Active Vehicle Photo
       const photoWrapper = document.getElementById('activeVehiclePhotoWrapper');
       const photoImg = document.getElementById('activeVehiclePhoto');
       if (photoWrapper && photoImg) {
@@ -3744,12 +3692,10 @@ service cloud.firestore {
         }
       }
 
-      // Roadtax & Insurance Expiry formatted
       document.getElementById('activeVehicleRoadtax').textContent = activeCar.roadtaxExpiry ? formatDateMY(activeCar.roadtaxExpiry) : t('noRecordLabel');
       document.getElementById('activeVehicleInsurance').textContent = activeCar.insuranceExpiry ? formatDateMY(activeCar.insuranceExpiry) : t('noRecordLabel');
       document.getElementById('activeVehicleEngine').textContent = activeCar.engine ? activeCar.engine.split(' ')[0] : '-';
 
-      // Roadtax Status Warning for Top Card
       if (activeCar.roadtaxExpiry) {
         const daysLeft = daysBetweenToday(activeCar.roadtaxExpiry);
         if (daysLeft < 0) {
@@ -3763,11 +3709,9 @@ service cloud.firestore {
         document.getElementById('dashRoadtaxStatus').textContent = t('roadtaxNotSet');
       }
 
-      // Filter data for active vehicle
       const carServices = appData.services.filter(s => s.vehicleId === activeCar.id)
         .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-      // Monthly & Yearly Service Costs
       const now = new Date();
       const currentMonth = now.getMonth();
       const currentYear = now.getFullYear();
@@ -3788,7 +3732,6 @@ service cloud.firestore {
       document.getElementById('dashMonthCost').textContent = monthTotal.toFixed(2);
       document.getElementById('dashYearCostSub').textContent = `${t('yearSpendPrefix')} ${currentYear}: RM ${yearTotal.toFixed(2)}`;
 
-      // Next Service Calculation
       if (carServices.length > 0 && (carServices[0].nextServiceDate || carServices[0].nextServiceOdo)) {
         const latest = carServices[0];
         let nextText = '';
@@ -3806,7 +3749,6 @@ service cloud.firestore {
         document.getElementById('dashNextServiceSub').textContent = t('addLatestServiceSub');
       }
 
-      // Reminders count & mini list
       const carReminders = appData.reminders.filter(r => r.vehicleId === activeCar.id && !r.completed);
       document.getElementById('dashRemindersCount').textContent = carReminders.length;
 
@@ -3851,7 +3793,6 @@ service cloud.firestore {
         }).join('');
       }
 
-      // Recent Services Widget
       const recentServicesContainer = document.getElementById('dashboardRecentServices');
       if (carServices.length === 0) {
         recentServicesContainer.innerHTML = `
@@ -3931,7 +3872,6 @@ service cloud.firestore {
                 <span class="font-bold">${v.type}</span>
               </div>
 
-              <!-- Plate Display -->
               <div class="inline-block bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl mb-3 shadow-sm">
                 <span class="font-mono text-lg font-black tracking-wider text-white">${v.plate}</span>
               </div>
@@ -4014,7 +3954,6 @@ service cloud.firestore {
 
       setVehiclePhotoProcessingState(true);
 
-      // Use 640px max dimension & 0.72 JPEG quality for fast mobile/tablet decoding and safe localStorage size
       compressImageFile(
         file,
         640,
@@ -4030,7 +3969,6 @@ service cloud.firestore {
           input.value = '';
         },
         () => {
-          // Error handler for unsupported raw mobile formats (e.g., raw HEIC on certain Android/WebView pickers)
           const hasExistingPhoto = !!document.getElementById('vehiclePhotoBase64').value;
           const previewImg = document.getElementById('vehiclePhotoPreview');
           const placeholderIcon = document.getElementById('vehiclePhotoPlaceholderIcon');
@@ -4185,7 +4123,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // BUKU SERVIS DIGITAL (SERVICE RECORDS MODULE)
+    // BUKU SERVIS DIGITAL
     // ========================================================
     function getServicePhotosArray(serviceRecord) {
       if (Array.isArray(serviceRecord.photos) && serviceRecord.photos.length > 0) {
@@ -4320,7 +4258,6 @@ service cloud.firestore {
       }
     }
 
-    // --- Multi-Photo Handling for Spare Parts, Receipts & Condition ---
     function handleServicePhotosUpload(event) {
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
@@ -4480,10 +4417,7 @@ service cloud.firestore {
       const search = document.getElementById('serviceSearchInput')?.value.toLowerCase().trim() || '';
       const cat = document.getElementById('serviceCategoryFilter')?.value || 'ALL';
 
-      if (cat !== 'ALL') {
-        carServices = carServices.filter(s => s.category === cat);
-      }
-
+      if (cat !== 'ALL') carServices = carServices.filter(s => s.category === cat);
       if (search) {
         carServices = carServices.filter(s => 
           s.workshop.toLowerCase().includes(search) || 
@@ -4532,7 +4466,6 @@ service cloud.firestore {
               </div>
             </div>
 
-            <!-- Items Table -->
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead class="text-slate-400 uppercase text-[10px] border-b border-slate-200/70 dark:border-slate-800">
@@ -4556,7 +4489,6 @@ service cloud.firestore {
               </table>
             </div>
 
-            <!-- Cost Breakdown Footer -->
             <div class="p-3 rounded-2xl glass-subcard flex flex-wrap items-center justify-between text-xs text-slate-600 dark:text-slate-300 gap-2">
               <div>
                 <span>${t('laborCostPrefix')} <strong>RM ${Number(s.laborCost || 0).toFixed(2)}</strong></span>
@@ -4573,7 +4505,6 @@ service cloud.firestore {
 
             ${s.notes ? `<div class="text-xs text-slate-700 dark:text-slate-300 glass-subcard p-3.5 rounded-2xl whitespace-pre-line leading-relaxed">${escapeHtml(s.notes)}</div>` : ''}
 
-            <!-- Attached Photos Gallery (Parts, Old Components, Receipts) -->
             ${photos.length > 0 ? `
               <div class="space-y-2 pt-1">
                 <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
@@ -4673,7 +4604,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // CAR WASH & DETAILING MODULE (PILIHAN 1)
+    // CAR WASH & DETAILING MODULE
     // ========================================================
     function resetWashModal() {
       const titleEl = document.getElementById('washModalTitle');
@@ -4687,9 +4618,7 @@ service cloud.firestore {
 
       const activeCar = getActiveVehicle();
       const odoEl = document.getElementById('washOdometer');
-      if (odoEl && activeCar) {
-        odoEl.value = activeCar.odometer || '';
-      }
+      if (odoEl && activeCar) odoEl.value = activeCar.odometer || '';
       removeWashPhoto();
     }
 
@@ -4749,15 +4678,7 @@ service cloud.firestore {
       const photo = document.getElementById('washPhotoBase64').value || '';
 
       const washObj = {
-        id,
-        vehicleId: activeCar.id,
-        date,
-        type,
-        shop,
-        cost,
-        odometer,
-        notes,
-        photo
+        id, vehicleId: activeCar.id, date, type, shop, cost, odometer, notes, photo
       };
 
       const existingIdx = appData.washRecords.findIndex(w => w.id === id);
@@ -4840,7 +4761,6 @@ service cloud.firestore {
 
       if (washBadge) washBadge.textContent = allCarWashes.length;
 
-      // Update Wash Summary Stat Cards
       const lastDaysEl = document.getElementById('washStatLastDays');
       const lastTypeEl = document.getElementById('washStatLastType');
       const yearCountEl = document.getElementById('washStatYearCount');
@@ -4866,14 +4786,11 @@ service cloud.firestore {
         if (lastTypeEl) lastTypeEl.textContent = t('noRecordLabel');
       }
 
-      // Apply search & type filters
       let filtered = [...allCarWashes];
       const search = document.getElementById('washSearchInput')?.value.toLowerCase().trim() || '';
       const typeFilter = document.getElementById('washTypeFilter')?.value || 'ALL';
 
-      if (typeFilter !== 'ALL') {
-        filtered = filtered.filter(w => w.type === typeFilter);
-      }
+      if (typeFilter !== 'ALL') filtered = filtered.filter(w => w.type === typeFilter);
       if (search) {
         filtered = filtered.filter(w =>
           w.shop.toLowerCase().includes(search) ||
@@ -4937,7 +4854,6 @@ service cloud.firestore {
       `).join('');
     }
 
-    // --- Lightbox Viewer for Part Photos & Receipts ---
     function openServiceLightbox(serviceId, startIndex = 0) {
       const s = appData.services.find(item => item.id === serviceId);
       if (!s) return;
@@ -4978,7 +4894,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // LOG BAHAN API & PENGIRAAN (FUEL TRACKING MODULE)
+    // LOG BAHAN API & PENGIRAAN
     // ========================================================
     function calculateFuelVolume() {
       const cost = parseFloat(document.getElementById('fuelCost').value) || 0;
@@ -5012,10 +4928,7 @@ service cloud.firestore {
       };
 
       appData.fuelRecords.push(fuelObj);
-
-      if (odometer > activeCar.odometer) {
-        activeCar.odometer = odometer;
-      }
+      if (odometer > activeCar.odometer) activeCar.odometer = odometer;
 
       persistData();
       closeModal('fuelModal');
@@ -5118,7 +5031,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // PERINGATAN PENYELENGGARAAN (REMINDERS MODULE)
+    // PERINGATAN PENYELENGGARAAN
     // ========================================================
     function handleReminderSubmit(event) {
       event.preventDefault();
@@ -5243,7 +5156,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // ANALISIS PERBELANJAAN & CARTA (EXPENSES & CHARTS)
+    // ANALISIS PERBELANJAAN & CARTA
     // ========================================================
     function renderExpenses() {
       const activeCar = getActiveVehicle();
@@ -5304,7 +5217,6 @@ service cloud.firestore {
       const washes = (appData.washRecords || []).filter(w => w.vehicleId === activeCar.id);
       const fuel = appData.fuelRecords.filter(f => f.vehicleId === activeCar.id);
 
-      // --- Chart 1: Mini Fuel Trend on Dashboard (Petronas Green) ---
       const dashCanvas = document.getElementById('dashFuelChart');
       if (dashCanvas) {
         const sortedFuel = [...fuel].sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-6);
@@ -5343,7 +5255,6 @@ service cloud.firestore {
         });
       }
 
-      // --- Chart 2: Monthly Expenses on Expenses Tab (Petronas Green) ---
       const monthlyCanvas = document.getElementById('monthlyCostChart');
       if (monthlyCanvas) {
         const months = t('monthsShort');
@@ -5352,21 +5263,15 @@ service cloud.firestore {
 
         services.forEach(s => {
           const d = new Date(s.date);
-          if (d.getFullYear() === currentYear) {
-            monthlyTotals[d.getMonth()] += Number(s.grandTotal || 0);
-          }
+          if (d.getFullYear() === currentYear) monthlyTotals[d.getMonth()] += Number(s.grandTotal || 0);
         });
         washes.forEach(w => {
           const d = new Date(w.date);
-          if (d.getFullYear() === currentYear) {
-            monthlyTotals[d.getMonth()] += Number(w.cost || 0);
-          }
+          if (d.getFullYear() === currentYear) monthlyTotals[d.getMonth()] += Number(w.cost || 0);
         });
         fuel.forEach(f => {
           const d = new Date(f.date);
-          if (d.getFullYear() === currentYear) {
-            monthlyTotals[d.getMonth()] += Number(f.cost || 0);
-          }
+          if (d.getFullYear() === currentYear) monthlyTotals[d.getMonth()] += Number(f.cost || 0);
         });
 
         if (monthlyCostChartInstance) monthlyCostChartInstance.destroy();
@@ -5394,7 +5299,6 @@ service cloud.firestore {
         });
       }
 
-      // --- Chart 3: Category Doughnut Chart (Petronas Green & Complementary Warm Neutrals) ---
       const categoryCanvas = document.getElementById('categoryExpenseChart');
       if (categoryCanvas) {
         const catMap = {};
@@ -5436,7 +5340,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // DOKUMEN & PENJANA PDF (JSPDF AUTOTABLE INTEGRATION)
+    // DOKUMEN & PENJANA PDF
     // ========================================================
     function handleDocFileChange(event) {
       const file = event.target.files[0];
@@ -5540,7 +5444,6 @@ service cloud.firestore {
       showToast(t('toastDocDeleted'), 'info');
     }
 
-    // --- Official PDF Service Book Export (Concept 1 Pulse Monogram N on Carbon Obsidian Badge) ---
     function generatePDFServiceBook() {
       const activeCar = getActiveVehicle();
       if (!activeCar) {
@@ -5551,13 +5454,11 @@ service cloud.firestore {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
-      // Brand Title Header (Deep Slate Header + Petronas Accent Strip)
       doc.setFillColor(15, 23, 42);
       doc.rect(0, 0, 210, 36, 'F');
-      doc.setFillColor(0, 161, 155); // Petronas Green strip
+      doc.setFillColor(0, 161, 155);
       doc.rect(0, 34, 210, 2.5, 'F');
 
-      // Concept 1 Emblem: Pulse Monogram N on Rounded Circular Carbon Obsidian Badge
       doc.setFillColor(30, 41, 59);
       doc.setDrawColor(71, 85, 105);
       doc.setLineWidth(0.35);
@@ -5574,7 +5475,6 @@ service cloud.firestore {
         [0, -4.8]
       ], 18.0, 18.4);
 
-      // Dual-Tone Wordmark
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
       doc.setTextColor(255, 255, 255);
@@ -5590,7 +5490,6 @@ service cloud.firestore {
       const localeCode = currentLang === 'en' ? 'en-MY' : 'ms-MY';
       doc.text(`${t('pdfPrintDate')}: ${new Date().toLocaleDateString(localeCode, { day: '2-digit', month: 'long', year: 'numeric' })}`, 32, 28.5);
 
-      // Vehicle Profile Box
       doc.setDrawColor(204, 240, 238);
       doc.setFillColor(248, 250, 252);
       doc.roundedRect(14, 42, 182, 38, 3, 3, 'FD');
@@ -5614,7 +5513,6 @@ service cloud.firestore {
       doc.text(`${t('pdfRoadtax')}  : ${activeCar.roadtaxExpiry ? formatDateMY(activeCar.roadtaxExpiry) : '-'}`, 110, 69);
       doc.text(`${t('pdfOwner')}    : ${appData.user.name}`, 110, 75);
 
-      // Collect Service Records
       const carServices = appData.services.filter(s => s.vehicleId === activeCar.id)
         .sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -5633,14 +5531,13 @@ service cloud.firestore {
         ];
       });
 
-      // Render Service Records Table (Petronas Green Header)
       doc.autoTable({
         startY: 86,
         head: [t('pdfTableHeaders')],
         body: tableRows.length > 0 ? tableRows : [['-', '-', '-', t('noRecordLabel'), '-', '-', 'RM 0.00']],
         theme: 'striped',
         headStyles: {
-          fillColor: [0, 135, 130], // Petronas Green
+          fillColor: [0, 135, 130],
           textColor: 255,
           fontStyle: 'bold',
           fontSize: 8
@@ -5663,7 +5560,6 @@ service cloud.firestore {
 
       const finalY = doc.lastAutoTable.finalY + 10;
 
-      // Summary Box (Soft Petronas Mint Tint)
       doc.setFillColor(238, 250, 249);
       doc.setDrawColor(170, 231, 227);
       doc.roundedRect(14, finalY, 182, 22, 3, 3, 'FD');
@@ -5676,7 +5572,6 @@ service cloud.firestore {
       doc.setFontSize(8);
       doc.text(t('pdfRecordsSummary', { count: carServices.length }), 20, finalY + 16);
 
-      // Footer disclaimer
       doc.setFontSize(7.5);
       doc.setTextColor(148, 163, 184);
       doc.text(t('pdfDisclaimer'), 14, 285);
@@ -5686,7 +5581,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // USER AUTHENTICATION & PROFILE MODULE
+    // REAL FIREBASE USER AUTHENTICATION & PROFILE MODULE
     // ========================================================
     function updateUserProfileUI() {
       const nameEl = document.getElementById('userDisplayName');
@@ -5704,62 +5599,121 @@ service cloud.firestore {
       if (avatarEl) avatarEl.textContent = initial;
       if (modalAvatar) modalAvatar.textContent = initial;
       if (modalName) modalName.textContent = appData.user.name;
-      if (modalEmail) modalEmail.textContent = appData.user.email;
+      if (modalEmail) modalEmail.textContent = appData.user.email || 'Belum disambungkan';
       if (vehCount) vehCount.textContent = appData.vehicles.length;
       if (srvCount) srvCount.textContent = appData.services.length;
 
       const authProfileView = document.getElementById('authProfileView');
       const authFormView = document.getElementById('authFormView');
-      if (appData.user.isLoggedIn) {
+      if (appData.user.isLoggedIn && fbUser) {
         authProfileView?.classList.remove('hidden');
         authFormView?.classList.add('hidden');
       } else {
         authProfileView?.classList.add('hidden');
         authFormView?.classList.remove('hidden');
       }
+      updateCloudSyncStatusBanner();
     }
 
     function switchAuthMode(mode) {
-      const isLogin = mode === 'login';
+      authMode = mode === 'register' ? 'register' : 'login';
+      const isLogin = authMode === 'login';
       document.getElementById('authTabLogin').className = isLogin ? 'flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white' : 'flex-1 py-1.5 rounded-lg text-slate-500';
       document.getElementById('authTabRegister').className = !isLogin ? 'flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white' : 'flex-1 py-1.5 rounded-lg text-slate-500';
       document.getElementById('authNameField').classList.toggle('hidden', isLogin);
       document.getElementById('authSubmitBtn').textContent = isLogin ? t('loginBtn') : t('registerBtn');
     }
 
-    function handleAuthSubmit(event) {
+    async function handleAuthSubmit(event) {
       event.preventDefault();
       const email = document.getElementById('authEmailInput').value.trim();
-      const name = document.getElementById('authNameInput').value.trim() || email.split('@')[0];
+      const password = document.getElementById('authPassInput').value;
+      const nameInput = document.getElementById('authNameInput').value.trim();
+      const submitBtn = document.getElementById('authSubmitBtn');
 
-      appData.user = {
-        id: 'usr_' + Date.now(),
-        name: name,
-        email: email,
-        isLoggedIn: true
-      };
+      if (!fbAuth) {
+        closeModal('authModal');
+        openModal('firebaseModal');
+        showToast('Sila masukkan Konfigurasi Firebase terlebih dahulu sebelum log masuk!', 'error');
+        return;
+      }
 
-      persistData();
-      closeModal('authModal');
-      updateUserProfileUI();
-      showToast(t('toastLoginSuccess') + name, 'success');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        if (authMode === 'register') {
+          const cred = await createUserWithEmailAndPassword(fbAuth, email, password);
+          const displayName = nameInput || email.split('@')[0];
+          await updateProfile(cred.user, { displayName });
+          appData.user = {
+            id: cred.user.uid,
+            name: displayName,
+            email: email,
+            isLoggedIn: true
+          };
+          showToast(t('toastLoginSuccess') + displayName, 'success');
+        } else {
+          const cred = await signInWithEmailAndPassword(fbAuth, email, password);
+          const displayName = cred.user.displayName || email.split('@')[0];
+          appData.user = {
+            id: cred.user.uid,
+            name: displayName,
+            email: email,
+            isLoggedIn: true
+          };
+          showToast(t('toastLoginSuccess') + displayName, 'success');
+        }
+
+        closeModal('authModal');
+        updateUserProfileUI();
+      } catch (err) {
+        console.error('Firebase Auth error:', err);
+        let msg = err.message || 'Gagal log masuk.';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          msg = 'Emel atau kata laluan salah. Jika akaun baharu, sila klik tab "Daftar Baru" dahulu.';
+        } else if (err.code === 'auth/email-already-in-use') {
+          msg = 'Emel ini sudah berdaftar. Sila gunakan tab "Log Masuk".';
+        } else if (err.code === 'auth/unauthorized-domain') {
+          msg = 'Domain GitHub Pages ini belum didaftarkan di Firebase Console → Authentication → Authorized domains.';
+        }
+        showToast(msg, 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     }
 
-    function handleLogout() {
+    async function handleLogout() {
+      try {
+        if (fbAuth && fbUser) {
+          await signOut(fbAuth);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      fbUser = null;
       appData.user.isLoggedIn = false;
-      persistData();
+      persistLocalOnly();
       closeModal('authModal');
       updateUserProfileUI();
       showToast(t('toastLogoutSuccess'), 'info');
     }
 
-    function handlePasswordReset() {
+    async function handlePasswordReset() {
       const email = document.getElementById('authEmailInput').value.trim();
       if (!email) {
         showToast(t('toastEnterEmailReset'), 'error');
         return;
       }
-      showToast(t('toastResetLinkSent') + email, 'success');
+      if (!fbAuth) {
+        showToast('Sila masukkan Konfigurasi Firebase dahulu.', 'error');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(fbAuth, email);
+        showToast(t('toastResetLinkSent') + email, 'success');
+      } catch (err) {
+        showToast(err.message || 'Gagal menghantar emel pemulihan.', 'error');
+      }
     }
 
     // ========================================================
@@ -5785,7 +5739,9 @@ service cloud.firestore {
         try {
           const imported = JSON.parse(e.target.result);
           if (imported && imported.vehicles) {
+            const currentUserKeep = { ...appData.user };
             appData = imported;
+            if (fbUser) appData.user = currentUserKeep;
             if (!Array.isArray(appData.washRecords)) appData.washRecords = [];
             if (!Array.isArray(appData.serviceManuals)) appData.serviceManuals = [];
             persistData();
@@ -5803,7 +5759,10 @@ service cloud.firestore {
     }
 
     function loadMalaysianSampleData() {
+      const currentUserKeep = { ...appData.user };
       loadInitialSeedData();
+      if (fbUser) appData.user = currentUserKeep;
+      persistData();
       refreshAllUI();
       closeModal('settingsModal');
       showToast(t('toastSampleLoaded'), 'success');
@@ -5814,8 +5773,11 @@ service cloud.firestore {
         t('confirmResetAllTitle'),
         t('confirmResetAllDesc'),
         () => {
+          const currentUserKeep = { ...appData.user };
           localStorage.removeItem(APP_STATE_KEY);
           loadInitialSeedData();
+          if (fbUser) appData.user = currentUserKeep;
+          persistData();
           refreshAllUI();
           closeModal('settingsModal');
           showToast(t('toastDbReset'), 'info');
@@ -5826,37 +5788,46 @@ service cloud.firestore {
     // ========================================================
     // FIREBASE CLOUD CONFIGURATION HANDLING
     // ========================================================
-    function saveFirebaseConfig() {
+    async function saveFirebaseConfig() {
       const text = document.getElementById('firebaseConfigInput').value.trim();
       try {
-        const parsed = JSON.parse(text);
+        const parsed = parseFlexibleFirebaseConfig(text);
         localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(parsed));
-        document.getElementById('syncStatusTitle').textContent = t('syncStatusTitleCloud');
-        document.getElementById('syncStatusSubtitle').textContent = `Project: ${parsed.projectId || 'Connected'}`;
+        await initFirebaseFromSavedConfig();
         closeModal('firebaseModal');
         showToast(t('toastFirebaseSaved'), 'success');
+        if (!fbUser) {
+          openModal('authModal');
+        }
       } catch (err) {
         showToast(t('toastFirebaseInvalid'), 'error');
       }
     }
 
-    function clearFirebaseConfig() {
+    async function clearFirebaseConfig() {
       localStorage.removeItem(FIREBASE_CONFIG_KEY);
-      document.getElementById('syncStatusTitle').textContent = t('syncStatusTitleLocal');
-      document.getElementById('syncStatusSubtitle').textContent = t('syncStatusSubLocal');
+      if (fbUnsubscribeSnapshot) {
+        fbUnsubscribeSnapshot();
+        fbUnsubscribeSnapshot = null;
+      }
+      fbApp = null;
+      fbAuth = null;
+      fbDb = null;
+      fbUser = null;
+      appData.user.isLoggedIn = false;
+      updateCloudSyncStatusBanner();
+      updateUserProfileUI();
       closeModal('firebaseModal');
       showToast(t('toastLocalModeBack'), 'info');
     }
 
     function renderFirestoreRulesCode() {
       const codeBlock = document.getElementById('rulesCodeBlock');
-      if (codeBlock) {
-        codeBlock.textContent = firestoreRulesCode;
-      }
+      if (codeBlock) codeBlock.textContent = firestoreRulesCode;
     }
 
     // ========================================================
-    // MOBILE-OPTIMIZED IMAGE COMPRESSION & MODAL / TOAST HELPERS
+    // MOBILE-OPTIMIZED IMAGE COMPRESSION & HELPERS
     // ========================================================
     async function compressImageFile(file, maxDim = 640, quality = 0.72, callback, onErrorCallback) {
       if (!file) {
@@ -5864,7 +5835,6 @@ service cloud.firestore {
         return;
       }
 
-      // Helper to draw any decoded image source onto a resized canvas
       const drawToCanvasAndExport = (source, srcWidth, srcHeight) => {
         let width = srcWidth;
         let height = srcHeight;
@@ -5886,24 +5856,18 @@ service cloud.firestore {
         ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
 
         const compressedBase64 = canvas.toDataURL('image/jpeg', quality);
-        if (typeof callback === 'function') {
-          callback(compressedBase64);
-        }
+        if (typeof callback === 'function') callback(compressedBase64);
       };
 
-      // Strategy 1: Modern createImageBitmap (handles high-res smartphone camera photos & EXIF orientation with low RAM)
       if (typeof createImageBitmap === 'function') {
         try {
           const bitmap = await createImageBitmap(file);
           drawToCanvasAndExport(bitmap, bitmap.width, bitmap.height);
           if (typeof bitmap.close === 'function') bitmap.close();
           return;
-        } catch (bitmapErr) {
-          // Fallback to ObjectURL / Image decoder below
-        }
+        } catch (bitmapErr) {}
       }
 
-      // Strategy 2: Blob ObjectURL + HTMLImageElement (avoids doubling memory via base64 DataURL)
       const objectUrl = (window.URL || window.webkitURL).createObjectURL(file);
       const img = new Image();
 
@@ -5951,9 +5915,7 @@ service cloud.firestore {
       onConfirmAction = actionCallback;
       const actionBtn = document.getElementById('confirmModalActionBtn');
       actionBtn.onclick = function() {
-        if (typeof onConfirmAction === 'function') {
-          onConfirmAction();
-        }
+        if (typeof onConfirmAction === 'function') onConfirmAction();
         closeModal('confirmModal');
       };
       openModal('confirmModal');
@@ -6020,13 +5982,10 @@ service cloud.firestore {
       return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     }
 
-    // ========================================================
-    // PWA SERVICE WORKER INLINE REGISTRATION
-    // ========================================================
     function registerInlineServiceWorker() {
       if ('serviceWorker' in navigator) {
         const swBlob = new Blob([`
-          const CACHE_NAME = 'nadidrive-my-v10';
+          const CACHE_NAME = 'nadidrive-my-v11';
           self.addEventListener('install', (e) => self.skipWaiting());
           self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
           self.addEventListener('fetch', (e) => {
@@ -6086,7 +6045,6 @@ service cloud.firestore {
       if (nameEl) nameEl.textContent = `${car.brand} ${car.model} (${car.year})`;
       if (transBadge) transBadge.textContent = car.transmission || car.type;
 
-      // Determine mandatory flatbed towing rule based on drivetrain/transmission
       const transStr = `${car.transmission || ''} ${car.type || ''}`.toLowerCase();
       const requiresFlatbed = transStr.includes('cvt') || transStr.includes('dual clutch') || transStr.includes('dct') || transStr.includes('ev') || transStr.includes('4x4') || transStr.includes('awd');
 
@@ -6240,7 +6198,6 @@ service cloud.firestore {
 
       const profile = car.drivingProfile || 'city';
 
-      // Highlight active driving profile pill
       const profileButtons = {
         city: document.getElementById('profileBtnCity'),
         highway: document.getElementById('profileBtnHighway'),
@@ -6256,7 +6213,6 @@ service cloud.firestore {
         }
       });
 
-      // Populate metadata inputs
       const battInput = document.getElementById('smartBatteryDate');
       const dotInput = document.getElementById('smartTyreDot');
       const tyreOdoInput = document.getElementById('smartTyreOdo');
@@ -6270,7 +6226,6 @@ service cloud.firestore {
 
       const currentOdo = Number(car.odometer || 0);
 
-      // Helper to find last service matching keywords
       const findLastOdoFor = (keywords, fallbackOdo) => {
         const match = carServices.find(s => {
           const hay = `${s.category} ${(s.items || []).map(i => i.name).join(' ')}`.toLowerCase();
@@ -6279,21 +6234,18 @@ service cloud.firestore {
         return match ? Number(match.odometer) : fallbackOdo;
       };
 
-      // 1. Engine Oil (Adjusted for Malaysian traffic/hills)
       const oilInterval = profile === 'highway' ? 10000 : 8500;
       const lastOilOdo = findLastOdoFor(['minyak enjin', 'engine oil', 'minor', 'major'], Math.max(0, currentOdo - 4200));
       const oilUsed = Math.max(0, currentOdo - lastOilOdo);
       const oilPct = Math.max(0, Math.min(100, Math.round(((oilInterval - oilUsed) / oilInterval) * 100)));
       const oilRemKm = Math.max(0, oilInterval - oilUsed);
 
-      // 2. CVT / ATF Transmission Fluid (Tropical stop-and-go heat degrades CVT fluid faster)
       const transInterval = profile === 'city' ? 30000 : (profile === 'hilly' ? 32000 : 40000);
       const lastTransOdo = findLastOdoFor(['gearbox', 'cvt', 'atf', 'transmisi', 'major'], Math.max(0, currentOdo - 12000));
       const transUsed = Math.max(0, currentOdo - lastTransOdo);
       const transPct = Math.max(0, Math.min(100, Math.round(((transInterval - transUsed) / transInterval) * 100)));
       const transRemKm = Math.max(0, transInterval - transUsed);
 
-      // 3. 12V Battery (Tropical heat lifespan ~18-22 months)
       const battMaxMonths = profile === 'city' ? 18 : 22;
       let battMonthsUsed = 10;
       if (car.batteryInstallDate) {
@@ -6306,7 +6258,6 @@ service cloud.firestore {
       const battPct = Math.max(0, Math.min(100, Math.round(((battMaxMonths - battMonthsUsed) / battMaxMonths) * 100)));
       const battRemMonths = Math.max(0, battMaxMonths - battMonthsUsed);
 
-      // 4. Tyres (Tread mileage 50,000km + DOT 4-year rubber hardening check)
       const tyreMaxKm = profile === 'hilly' ? 42000 : 50000;
       const tyreStartOdo = Number(car.tyreInstallOdo || 0);
       const tyreUsedKm = Math.max(0, currentOdo - tyreStartOdo);
@@ -6320,7 +6271,7 @@ service cloud.firestore {
         if (dotWeek >= 1 && dotWeek <= 53 && dotYear >= 2015 && dotYear <= 2030) {
           const mfgDate = new Date(dotYear, 0, 1 + (dotWeek - 1) * 7);
           const ageMonths = Math.max(0, (new Date() - mfgDate) / (1000 * 60 * 60 * 24 * 30.4375));
-          const maxRubberMonths = 48; // 4 years tropical UV/heat limit
+          const maxRubberMonths = 48;
           tyreAgePct = Math.max(0, Math.min(100, Math.round(((maxRubberMonths - ageMonths) / maxRubberMonths) * 100)));
           const yrs = (ageMonths / 12).toFixed(1);
           dotAgeNote = currentLang === 'en'
@@ -6330,7 +6281,6 @@ service cloud.firestore {
       }
       const tyreFinalPct = Math.min(tyreKmPct, tyreAgePct);
 
-      // 5. Brake Pads & Fluid
       const brakeMaxKm = profile === 'city' ? 35000 : (profile === 'hilly' ? 32000 : 48000);
       const lastBrakeOdo = findLastOdoFor(['brek', 'brake pad'], Math.max(0, currentOdo - 14000));
       const brakeUsedKm = Math.max(0, currentOdo - lastBrakeOdo);
@@ -6417,7 +6367,7 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // FASA 3A: WORKSHOP QUOTE AUDITOR ("ANTI-KENA KETUK")
+    // FASA 3A: WORKSHOP QUOTE AUDITOR
     // ========================================================
     const MALAYSIA_WORKSHOP_BENCHMARKS = {
       engine_oil_4l: {
@@ -6528,11 +6478,8 @@ service cloud.firestore {
     function updateQuoteAuditItem(id, field, value) {
       const target = quoteAuditItems.find(item => item.id === id);
       if (!target) return;
-      if (field === 'code') {
-        target.code = value;
-      } else if (field === 'price') {
-        target.price = parseFloat(value) || 0;
-      }
+      if (field === 'code') target.code = value;
+      else if (field === 'price') target.price = parseFloat(value) || 0;
       runQuoteAudit();
     }
 
@@ -6706,7 +6653,6 @@ service cloud.firestore {
         persistData();
       }
 
-      // Malaysian Motor Tariff approximation: ~3.15% base comprehensive rate on Sum Insured, minus NCD%, plus 8% SST + RM10 stamp duty
       const grossPremium = sumInsured * 0.0315;
       const afterNcdPremium = grossPremium * (1 - ncdPercent / 100);
       const estInsuranceTotal = sumInsured > 0 ? (afterNcdPremium * 1.08) + 10 : 0;
@@ -6743,15 +6689,12 @@ service cloud.firestore {
     }
 
     // ========================================================
-    // FASA 4: NADIDRIVE AI MECHANIC & SERVICE MANUAL KNOWLEDGE ENGINE
+    // FASA 4: NADIDRIVE AI MECHANIC & SERVICE MANUAL ENGINE
     // ========================================================
     function saveCustomGeminiApiKey() {
       const val = document.getElementById('customGeminiApiKeyInput')?.value.trim() || '';
-      if (val) {
-        localStorage.setItem(GEMINI_API_KEY_STORAGE, val);
-      } else {
-        localStorage.removeItem(GEMINI_API_KEY_STORAGE);
-      }
+      if (val) localStorage.setItem(GEMINI_API_KEY_STORAGE, val);
+      else localStorage.removeItem(GEMINI_API_KEY_STORAGE);
       showToast(t('toastApiKeySaved'), 'success');
     }
 
@@ -6816,14 +6759,11 @@ service cloud.firestore {
         badge.classList.remove('hidden');
       }
 
-      // If plain text / markdown / CSV file, automatically extract text into the AI knowledge textarea
       if (file.type.startsWith('text/') || /\.(txt|md|csv|json)$/i.test(file.name)) {
         const reader = new FileReader();
         reader.onload = function(e) {
           const contentEl = document.getElementById('manualContentInput');
-          if (contentEl) {
-            contentEl.value = String(e.target.result || '').slice(0, 18000);
-          }
+          if (contentEl) contentEl.value = String(e.target.result || '').slice(0, 18000);
         };
         reader.readAsText(file);
       } else if (file.type.startsWith('image/')) {
@@ -6898,10 +6838,7 @@ service cloud.firestore {
       appData.serviceManuals.push({
         id: 'man_' + Date.now(),
         vehicleId: car.id,
-        title,
-        content,
-        fileName,
-        fileBase64,
+        title, content, fileName, fileBase64,
         date: new Date().toISOString().split('T')[0]
       });
 
@@ -7102,7 +7039,7 @@ service cloud.firestore {
 ${langRule}
 
 CRITICAL INSTRUCTION:
-Always prioritize and cite the user's saved **PRIMARY SERVICE & REPAIR MANUALS** below when answering about fluid grades, capacities, service intervals, torque/tyre specs, or repair procedures for this specific vehicle model. If a detail is not in the saved manual, clearly state your general automotive engineering recommendation for this Malaysian model.
+Always prioritize and cite the user's saved **PRIMARY SERVICE & REPAIR MANUALS** below when answering about fluid grades, capacities, service intervals, torque/tyre specs, or repair procedures for this specific vehicle model.
 
 === ACTIVE VEHICLE PROFILE ===
 • Registration Plate: ${car.plate}
@@ -7225,6 +7162,94 @@ ${manualsContext}`;
       if (sendBtn) sendBtn.disabled = false;
       renderAiChatMessages();
     }
+
+    // ========================================================
+    // EXPOSE FUNCTIONS TO GLOBAL WINDOW FOR INLINE HTML HANDLERS
+    // ========================================================
+    Object.assign(window, {
+      setLanguage,
+      navigateTab,
+      openWashSubTab,
+      switchServiceSubTab,
+      onSelectVehicleChange,
+      toggleDarkMode,
+      openModal,
+      closeModal,
+      dismissBanner,
+      copyToClipboard,
+      resetVehicleModal,
+      handleVehiclePhotoChange,
+      removeVehiclePhoto,
+      handleVehicleSubmit,
+      editVehicle,
+      editCurrentVehicle,
+      requestDeleteVehicle,
+      resetServiceModal,
+      insertDiagnosticNoteTemplate,
+      addServiceItemRow,
+      calculateServiceGrandTotal,
+      suggestNextServiceOdo,
+      handleServicePhotosUpload,
+      updateServicePhotoCaption,
+      removeServicePhoto,
+      handleServiceSubmit,
+      filterServices,
+      editService,
+      requestDeleteService,
+      resetWashModal,
+      handleWashPhotoChange,
+      removeWashPhoto,
+      handleWashSubmit,
+      editWashRecord,
+      requestDeleteWashRecord,
+      renderWashRecords,
+      openServiceLightbox,
+      openSingleImageLightbox,
+      navigateLightbox,
+      calculateFuelVolume,
+      handleFuelSubmit,
+      handleReminderSubmit,
+      markReminderDone,
+      deleteReminder,
+      handleDocFileChange,
+      handleDocumentSubmit,
+      deleteDocument,
+      generatePDFServiceBook,
+      switchAuthMode,
+      handleAuthSubmit,
+      handleLogout,
+      handlePasswordReset,
+      exportAllDataJSON,
+      importDataJSON,
+      loadMalaysianSampleData,
+      requestResetAllData,
+      saveFirebaseConfig,
+      clearFirebaseConfig,
+      openSosModal,
+      saveSosVehicleQuickMeta,
+      fetchSosGpsLocation,
+      shareSosWhatsApp,
+      copySosMessage,
+      setDrivingProfile,
+      updateComponentMeta,
+      loadSampleQuoteAudit,
+      addQuoteAuditRow,
+      removeQuoteAuditRow,
+      updateQuoteAuditItem,
+      runQuoteAudit,
+      updateSinkingFundPlanner,
+      saveCustomGeminiApiKey,
+      openAiAssistantModal,
+      switchAiModalTab,
+      handleManualFileUpload,
+      clearManualFileAttachment,
+      insertSampleManualSpec,
+      handleSaveServiceManual,
+      deleteServiceManual,
+      clearAiChatHistory,
+      sendQuickAiPrompt,
+      handleAiChatSubmit
+    });
   </script>
 </body>
 </html>
